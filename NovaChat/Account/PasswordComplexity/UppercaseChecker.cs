@@ -6,7 +6,16 @@ public class UppercaseChecker : IChecker<string>
 {
     public bool Check(string val)
     {
-        // TODO: Implement
-        throw new NotImplementedException();
+        
+            // TODO: Implement
+            if (val.All(c => !char.IsUpper(c)))
+            {
+                return false;
+            }
+            else
+            {
+                return true;
+            }
+        
     }
 }

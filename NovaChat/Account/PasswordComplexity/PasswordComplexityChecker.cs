@@ -6,7 +6,16 @@ public class PasswordComplexityChecker : IChecker<string>
 {
     public bool Check(string val)
     {
-        // TODO: Implement PasswordComplexityChecker
-        throw new NotImplementedException();
+      bool complexityStatus =false;
+        IChecker<string>[] checkers = new IChecker<string>[]
+        {
+            new LengthChecker(),
+            new UppercaseChecker(),
+            new LowercaseChecker(),
+            new NumericChecker(),
+            new SpecialChecker()
+        };
+        return complexityStatus = checkers.All(checker => checker.Check(val));
+
     }
 }

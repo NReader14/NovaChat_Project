@@ -26,6 +26,7 @@ public class UppercaseCheckerTest
 
     [Theory]
     [InlineData("p@55word")]
+    [InlineData("123345678?")]
     public void Uppercase_False(string passwd)
     {
         // Arrange
