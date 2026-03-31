@@ -1,11 +1,11 @@
 using System;
 namespace NovaChat.Account.PasswordComplexity;
 
-public class LengthChecker : IChecker<string>
+public class LengthChecker : IChecker<string> // checks if the string is at least 8 characters long
 {
     public bool Check(string val)
     {
-        if (val.Length >= 8)
+        if (val.Length >= 8) // if the string is at least 8 characters long, return true
         {
             return true;
         }
