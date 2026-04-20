@@ -1,0 +1,12 @@
+@using NovaChat.Model
+<div></div>
+
+@code {
+    [Parameter]
+    public required List<LanguageEnum> Options { get; set; }
+    
+    [Parameter]
+    public EventCallback<LanguageEnum> OnSelect { get; set; }
+
+    private LanguageEnum _selected = LanguageEnum.English;
+}
