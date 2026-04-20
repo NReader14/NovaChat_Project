@@ -1,4 +1,4 @@
-using NovaChat.Components;
+using NovaChat.Views.Components;
 
 var builder = WebApplication.CreateBuilder(args);
 
