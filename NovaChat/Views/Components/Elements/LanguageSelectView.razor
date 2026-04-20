@@ -1,0 +1,16 @@
+@using NovaChat.Model
+<div></div>
+
+@code {
+    [Parameter]
+    public bool Selected { get; set; }
+    
+    [Parameter]
+    public LanguageEnum Language { get; set; }
+    
+    [Parameter]
+    public EventCallback<LanguageEnum> OnSelect { get; set; }
+
+    private string _emoji = "";
+
+}
