@@ -1,4 +1,4 @@
-namespace NovaChat.Model;
+namespace NovaChat.Model.Enums;
 
 public enum LanguageEnum
 {
