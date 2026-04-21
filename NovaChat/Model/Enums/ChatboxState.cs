@@ -2,8 +2,8 @@
 {
     public enum ChatboxState
     {
-        original,
-        loading,
-        translated
+        Original,
+        Loading,
+        Translated
     }
 }
