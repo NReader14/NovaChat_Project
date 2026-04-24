@@ -1,7 +1,7 @@
 ﻿namespace NovaChat.Model.Interfaces
 {
-    public interface IReadService<T>
+    public interface IReadService<T, U>
     {
-        public Task<T> Read(string id);
+        public Task<T> Read(U data);
     }
 }
