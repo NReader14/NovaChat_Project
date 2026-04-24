@@ -30,4 +30,8 @@
     <AdditionalFiles Include="Views\Components\_Imports.razor" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="Model\Repository\" />
+  </ItemGroup>
+
 </Project>
