@@ -1,3 +1,4 @@
+using NovaChat.Model.Dialog;
 using NovaChat.Views.ImportChat;
 
 namespace NovaChat.Controllers.ImportChat;
