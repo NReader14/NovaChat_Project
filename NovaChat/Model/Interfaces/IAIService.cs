@@ -2,6 +2,6 @@
 {
     public interface IAIService
     {
-        public Task<string> sendPrompt(string input);
+        public Task<string> SendPrompt(string input);
     }
 }
