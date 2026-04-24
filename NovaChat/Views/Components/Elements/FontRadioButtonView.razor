@@ -1,5 +1,5 @@
 ﻿@using NovaChat.Model.Enums
-@implements NovaChat.Views.Components.Elements.Interfaces.IRadioButton
+@implements NovaChat.Views.Components.Elements.Interfaces.IRadioButton<FontEnum>
 <h3>FontRadioButtonView</h3>
 @code {
    
@@ -7,7 +7,7 @@
     public required List<FontEnum> Options { get; set; }
 
     [Parameter]
-    public EventCallback<FontEnum> OnSelect { get; set; }
+    public EventCallback<MouseEventArgs> OnSelect { get; set; }
 
     private FontEnum _selected = FontEnum.Helvetica;
 
