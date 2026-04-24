@@ -2,6 +2,6 @@
 {
     public interface IInsertService<T>
     {
-        public Task insert(T input);
+        public Task Insert(T input);
     }
 }

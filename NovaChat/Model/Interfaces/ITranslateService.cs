@@ -2,6 +2,6 @@
 {
     public interface ITranslateService<T>
     {
-        public Task<string> translate(string input, T language);
+        public Task<string> Translate(string input, T language);
     }
 }

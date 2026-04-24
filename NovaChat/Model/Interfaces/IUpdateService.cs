@@ -2,6 +2,6 @@
 {
     public interface IUpdateService<T>
     {
-        public Task update(T input);
+        public Task Update(T input);
     }
 }
