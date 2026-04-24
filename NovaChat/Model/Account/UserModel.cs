@@ -1,0 +1,41 @@
+namespace NovaChat.Model.Account;
+
+public class UserModel
+{
+    private string _name;
+    private DateTime _dob;
+    private string _address;
+    private string _email;
+
+    public string Name
+    {
+        private get => _name;
+        set => _name = value;
+    }
+
+    public DateTime Dob
+    {
+        private get => _dob;
+        set => _dob = value;
+    }
+    
+    public string Address 
+    {
+        private get => _address;
+        set => _address = value;
+    }
+
+    public string Email
+    {
+        get => _email;
+        private set => _email = value;
+    }
+
+    public UserModel(string name, string address, DateTime dob, string email)
+    {
+        _name = name;
+        _address = address;
+        _dob = dob;
+        _email = email;
+    }
+}
