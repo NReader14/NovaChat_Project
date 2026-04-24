@@ -4,8 +4,8 @@ namespace NovaChat.Model
 {
     public class ConfigModel
     {
-        FontEnum fontface { get; set; }
-        float fontsize { get; set; }
+        FontEnum FontFace { get; set; }
+        float FontSize { get; set; }
 
     }
 }
