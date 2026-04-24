@@ -5,6 +5,6 @@ namespace NovaChat.Views.Components.Elements.Interfaces
 {
     public interface IButton
     {
-        EventCallback <MouseEventArgs> Click { get; }
+        EventCallback <MouseEventArgs> OnClick { get; }
     }
 }
