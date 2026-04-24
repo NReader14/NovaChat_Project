@@ -1,6 +1,7 @@
 using System;
+using NovaChat.Controllers.Interfaces;
 
-namespace NovaChat.Account.PasswordComplexity;
+namespace NovaChat.Controllers.Checkers;
 
 public class LowercaseChecker : IChecker<string>
 {
