@@ -2,6 +2,6 @@
 {
     public interface IReadService<T, U>
     {
-        public Task<T> Read(U data);
+        public Task<U> Read(T input);
     }
 }
