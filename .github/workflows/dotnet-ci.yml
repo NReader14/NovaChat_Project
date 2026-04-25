@@ -47,7 +47,7 @@ jobs:
           # The version of .NET to use
           dotnet-version: '10.0.203'
           # Caches the NuGet packages, allowing the build process to run faster.
-          cache: true
+#          cache: true
 
       # 3. Obtain any required packages for the project
       - name: Restore Dependencies
