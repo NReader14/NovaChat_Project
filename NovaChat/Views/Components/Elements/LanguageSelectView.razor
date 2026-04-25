@@ -1,16 +1,40 @@
 @using NovaChat.Model.Enums
-<div></div>
+
+<style>
+    .language-select {
+        border: 1px solid black;
+        border-radius: 12px;
+        padding: 12px;
+        display: flex;
+        justify-content: space-between;
+    }
+    
+    .language-country {
+        width: 100%;
+        margin-left: 12px;
+    }
+    
+    .selected {
+        background-color: #DAE8FC;
+    }
+</style>
+
+<div class="language-select @(Selected ? "selected" : "")" onclick="@OnSelect">
+    <div class="language-emoji">@Emoji</div>
+    <div class="language-country">@Language</div>
+</div>
 
 @code {
     [Parameter]
     public bool Selected { get; set; }
     
     [Parameter]
-    public LanguageEnum Language { get; set; }
+    public string Emoji { get; set; }
+    
+    [Parameter]
+    public string Language { get; set; }
     
     [Parameter]
     public EventCallback<LanguageEnum> OnSelect { get; set; }
-
-    private string _emoji = "";
 
 }
