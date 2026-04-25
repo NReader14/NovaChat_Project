@@ -1,6 +1,15 @@
-﻿<h3>NovaInputView</h3>
+﻿@using MatBlazor
+
+<MatTextField @bind-Value="@_text" Label="@Label" Outlined="true"></MatTextField>
 
 @code {
     [Parameter]
-    public required string GetText { get; set; }
+    public required string Label { get; set; }
+    
+    public string Text { 
+        get => _text;
+        private set => _text = value;
+    }
+
+    private string _text = "";
 }
