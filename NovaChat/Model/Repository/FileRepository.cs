@@ -6,6 +6,7 @@ namespace NovaChat.Model.Repository
     {
         StreamWriter StreamWriter;
         JsonTextWriter JsonTextWriter;
+        String FilePath;
 
         public void Save(JObject JsonDialogue) 
         {
