@@ -1,7 +1,8 @@
-﻿@implements NovaChat.Views.Components.Elements.Interfaces.IButton
-<h3>ResetButtonView</h3>
+﻿@using Controllers.ResetPassword
+@inject ResetButtonController controller
+
+<NovaButtonView>Reset Email</NovaButtonView> 
 
 @code {
-    [Parameter]
-    public EventCallback<MouseEventArgs> OnClick { get; set; }
+
 }
