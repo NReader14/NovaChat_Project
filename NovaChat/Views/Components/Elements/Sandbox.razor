@@ -1,0 +1,27 @@
+<div class="sandbox">
+    <h4>@Name @(Complete ? "✅" : "❌")</h4>
+    <div class="sandbox-child">
+        @ChildContent
+    </div>
+</div>
+
+<style>
+    .sandbox {
+        margin-bottom: 20px;
+    }
+    .sandbox-child {
+        border: 1px solid black;
+        padding: 10px;
+    }
+</style>
+
+@code {
+    [Parameter]
+    public required string Name { get; set; }
+    
+    [Parameter]
+    public required bool Complete { get; set; }
+    
+    [Parameter]
+    public required RenderFragment ChildContent { get; set; }
+}
