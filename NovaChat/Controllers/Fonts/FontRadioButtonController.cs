@@ -3,11 +3,11 @@ using NovaChat.Views.Components.Elements.Interfaces;
 
 namespace NovaChat.Controllers.Fonts
 {
-    public class FontRadioButtonControler
+    public class FontRadioButtonController
     {
-        IRadioButton<FontEnum> _view;
-        SaveStateEnum _state;
-        FontRadioButtonControler(IRadioButton<FontEnum> radioButton, SaveStateEnum state)
+        private IRadioButton<FontEnum> _view;
+       private SaveStateEnum _state;
+       private FontRadioButtonController(IRadioButton<FontEnum> radioButton, SaveStateEnum state)
         {
             _view = radioButton;
             _state = state;

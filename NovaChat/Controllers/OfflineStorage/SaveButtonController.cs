@@ -5,12 +5,12 @@ using NovaChat.Views.Components.Elements.Interfaces;
 
 namespace NovaChat.Controllers.OfflineStorage
 {
-    public class SaveButtonControler
+    public class SaveButtonController
     {
         private IButton _view;
         private SaveStateEnum _state;
 
-        SaveButtonControler(IButton view, SaveStateEnum state, DialogModel dialog)
+        SaveButtonController(IButton view, SaveStateEnum state, DialogModel dialog)
         {
             _view = view;
             _state = state;

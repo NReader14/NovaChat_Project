@@ -2,14 +2,14 @@
 
 namespace NovaChat.Controllers.ResetPassword
 {
-    public class ResetButtonControler
+    public class SubmitResetEmailController
     {
         private IButton _view;
-        public ResetButtonControler(IButton view)
+        public SubmitResetEmailController(IButton view)
         {
             _view = view;
         }
-        private void ResetPassword()
+        private void SubmitResetEmail()
         {
             // TODO Implement
             throw new NotImplementedException();

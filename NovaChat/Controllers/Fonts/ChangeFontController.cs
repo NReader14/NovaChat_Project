@@ -2,10 +2,10 @@
 
 namespace NovaChat.Controllers.Fonts
 {
-    public class ChangeFontControler
+    public class ChangeFontController
     {
         private IButton _view;
-        public ChangeFontControler(IButton view)
+        public ChangeFontController(IButton view)
         {
             _view = view;
         }

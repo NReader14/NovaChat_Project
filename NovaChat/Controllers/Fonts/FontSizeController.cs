@@ -4,22 +4,23 @@ using NovaChat.Views.Components.Elements;
 
 namespace NovaChat.Controllers.Fonts
 {
-    public class FontSizeControler
+    public class FontSizeController
     {
         float fontSize;
         private FontSizeView _view;
-         private RangeChecker _rangeChecker = new RangeChecker();
-        public FontSizeControler(float fontsize, FontSizeView view)
+        private RangeChecker _rangeChecker;
+        private FontSizeController(float fontsize, FontSizeView view, RangeChecker rangeChecker)
         {
             fontSize = fontsize;
             _view = view;
+            _rangeChecker = rangeChecker;
         }
 
-        public void SetFontSize(float size)
+        private void SetFontSize(float size)
         {
             throw new NotImplementedException();
         }
-        public float GetFontSize()
+        private float GetFontSize()
         {
 
             throw new NotImplementedException();
