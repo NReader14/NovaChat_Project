@@ -6,12 +6,12 @@ namespace NovaChat.Controllers.Fonts
 {
     public class FontSizeController
     {
-        float fontSize;
+        float _fontSize;
         private FontSizeView _view;
         private RangeChecker _rangeChecker;
         private FontSizeController(float fontsize, FontSizeView view, RangeChecker rangeChecker)
         {
-            fontSize = fontsize;
+            _fontSize = fontsize;
             _view = view;
             _rangeChecker = rangeChecker;
         }
