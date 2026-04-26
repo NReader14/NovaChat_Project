@@ -4,9 +4,9 @@ namespace NovaChat.Model.Repository
 {
     public class FileRepository
     {
-        StreamWriter StreamWriter;
-        JsonTextWriter JsonTextWriter;
-        String FilePath;
+        private StreamWriter StreamWriter;
+        private JsonTextWriter JsonTextWriter;
+        private string FilePath;
 
         public void Save(JObject JsonDialogue) 
         {
