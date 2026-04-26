@@ -1,24 +1,22 @@
-﻿using Newtonsoft.Json.Linq;
-using NovaChat.Model.Dialog;
-using NovaChat.Model.Enums;
-using NovaChat.Views.Components.Elements.Interfaces;
+﻿using NovaChat.Model.Enums;
 
 namespace NovaChat.Controllers.OfflineStorage
 {
     public class SaveButtonController
     {
-        private IButton _view;
         private SaveStateEnum _state;
-        private DialogModel _dialog;
 
-
-        public SaveButtonController(IButton view, SaveStateEnum state, DialogModel dialog)
+        public SaveButtonController()
         {
-            _view = view;
-            _state = state;
-            _dialog = dialog;
+            _state = SaveStateEnum.SaveIcon;
         }
-        private void Save()
+
+        public SaveButtonController(SaveStateEnum state)
+        {
+            _state = state;
+        }
+        
+        public void Save()
         {
             // TODO Implement
             throw new NotImplementedException();
