@@ -2,13 +2,12 @@
 @implements NovaChat.Views.Components.Elements.Interfaces.IButton
 @rendermode InteractiveServer
 
-@* <button @onclick="OnClick">@Text</button> *@
 <MatButton OnClick="@OnClick" Raised="true">@ChildContent</MatButton>
 
 @code {
     [Parameter]
-    public required RenderFragment ChildContent {get; set; }
+    public required RenderFragment ChildContent { get; set; }
     
     [Parameter]
-    public EventCallback<MouseEventArgs> OnClick {get; set; }
+    public EventCallback<MouseEventArgs> OnClick { get; set; }
 }
