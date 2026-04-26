@@ -7,7 +7,7 @@ public class FirebaseAuthService : IAuthResetPasswordService, IAuthLoginService,
 {
     private FirebaseAuth _service;
 
-    FirebaseAuthService(FirebaseAuth service)
+    public FirebaseAuthService(FirebaseAuth service)
     {
         _service = service;
     }

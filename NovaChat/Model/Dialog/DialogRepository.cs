@@ -1,4 +1,4 @@
-using NovaChat.Controllers.Shared;
+using NovaChat.Controllers.Interfaces;
 using NovaChat.Model.Firestore;
 using NovaChat.Model.Interfaces;
 
@@ -8,9 +8,9 @@ public class DialogRepository : IInsertService<DialogModel>
 {
     private IConverter<DialogModel, Dictionary<string, object>> _converter;
 
-    private FirestoreService _service;
+    private IInsertService<DialogModel> _service;
 
-    public DialogRepository(IConverter<DialogModel, Dictionary<string, object>> converter, FirestoreService service)
+    public DialogRepository(IConverter<DialogModel, Dictionary<string, object>> converter, IInsertService<DialogModel> service)
     {
         _converter = converter;
         _service = service;

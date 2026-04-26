@@ -9,19 +9,19 @@ public class UserModel
 
     public string Name
     {
-        private get => _name;
-        set => _name = value;
+        get => _name;
+        private set => _name = value;
     }
 
     public DateTime Dob
     {
-        private get => _dob;
+        get => _dob;
         set => _dob = value;
     }
     
     public string Address 
     {
-        private get => _address;
+        get => _address;
         set => _address = value;
     }
 

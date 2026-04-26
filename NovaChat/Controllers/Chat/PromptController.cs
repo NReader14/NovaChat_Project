@@ -5,10 +5,10 @@ namespace NovaChat.Controllers.Chat;
 
 public class PromptController
 {
-    private PromptView _view;
+    private PromptBoxView _view;
     private PromptRepository _repository;
 
-    public PromptController(PromptView view, PromptRepository repository)
+    public PromptController(PromptBoxView view, PromptRepository repository)
     {
         _view = view;
         _repository = repository;

@@ -1,4 +1,4 @@
-namespace NovaChat.Controllers.Shared;
+namespace NovaChat.Controllers.Interfaces;
 
 public interface IConverter<T, U>
 {
