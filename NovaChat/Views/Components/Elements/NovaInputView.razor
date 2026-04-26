@@ -1,15 +1,11 @@
 ﻿@using MatBlazor
 
-<MatTextField @bind-Value="@_text" Label="@Label" Outlined="true"></MatTextField>
+<MatTextField @bind-Value="@Text" Label="@Label" Outlined="true"></MatTextField>
 
 @code {
     [Parameter]
     public required string Label { get; set; }
     
-    public string Text { 
-        get => _text;
-        private set => _text = value;
-    }
-
-    private string _text = "";
+    [Parameter]
+    public required string Text { get; set; }
 }
