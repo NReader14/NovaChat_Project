@@ -1,13 +1,13 @@
 ﻿using Newtonsoft.Json.Linq;
+using NovaChat.Model.Dialog;
 
 namespace NovaChat.Controllers.OfflineStorage
 {
     public class SaveDialogue
     {
-        public SaveDialogue( JObject ConvertedDialogue)
+      public void SaveDialog(DialogModel dialogModel)
         {
-            // TODO Implement
-            throw new NotImplementedException();
+
         }
     }
 }

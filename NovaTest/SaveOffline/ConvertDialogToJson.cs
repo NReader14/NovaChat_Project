@@ -10,7 +10,7 @@ namespace NovaTest.SaveOffline
     public class ConvertDialogToJson
     {
         [Fact]
-       void Converter() 
+       public void Converter() 
         {
             // Arrange
             ConvertDialogueToJSON converter = new ConvertDialogueToJSON();

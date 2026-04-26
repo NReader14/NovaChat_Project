@@ -9,7 +9,7 @@ namespace NovaTest.SaveOffline
     public class SaveFileTest
     {
         [Fact]
-        void SaveFile_Success()
+        public void SaveFile_Success()
         {
             // Arrange
             FileRepository fileRepository = new FileRepository();
