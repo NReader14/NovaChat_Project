@@ -9,13 +9,11 @@
 
 @code {
     [Parameter]
-    public bool CanExit { get; set; }
-    
-    [Parameter]
     public required string Title { get; set; }
     
     [Parameter]
     public required RenderFragment ChildContent { get; set; }
 
+    [Parameter]
     public bool IsOpen { get; set; }
 }

@@ -1,0 +1,32 @@
+<style>
+    #promptbox {
+        background-color: #427BB4;
+    }
+
+    @@media (min-width: 600px) {
+        #promptbox {
+            width: 50% !important;
+        }
+    }
+
+    @@media (max-width: 600px) {
+        #promptbox {
+            width: 100% !important;
+        }
+    }
+</style>
+
+<div class="chatbox" id="promptbox">
+    <div class="chatbox-bar" id="promptbox-bar">
+        <div>@DateTime</div>
+    </div>
+    <div class="chat-content">@Input</div>
+</div>
+
+
+@code {
+    [Parameter] public string DateTime { get; set; } = "";
+    
+    [Parameter] 
+    public required string Input { get; set; }
+}

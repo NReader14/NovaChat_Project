@@ -10,22 +10,19 @@
     <_ContentIncludedByDefault Remove="Components\App.razor" />
     <_ContentIncludedByDefault Remove="Components\Layout\MainLayout.razor" />
     <_ContentIncludedByDefault Remove="Components\Layout\NavMenu.razor" />
-    <_ContentIncludedByDefault Remove="Components\Pages\Counter.razor" />
     <_ContentIncludedByDefault Remove="Components\Pages\Error.razor" />
     <_ContentIncludedByDefault Remove="Components\Pages\Home.razor" />
-    <_ContentIncludedByDefault Remove="Components\Pages\Weather.razor" />
     <_ContentIncludedByDefault Remove="Components\Routes.razor" />
     <_ContentIncludedByDefault Remove="Components\_Imports.razor" />
+    <_ContentIncludedByDefault Remove="Views\Account\UserDialogView.razor" />
   </ItemGroup>
 
   <ItemGroup>
     <AdditionalFiles Include="Views\Components\App.razor" />
     <AdditionalFiles Include="Views\Components\Layout\MainLayout.razor" />
     <AdditionalFiles Include="Views\Components\Layout\NavMenu.razor" />
-    <AdditionalFiles Include="Views\Components\Pages\Counter.razor" />
     <AdditionalFiles Include="Views\Components\Pages\Error.razor" />
     <AdditionalFiles Include="Views\Components\Pages\Home.razor" />
-    <AdditionalFiles Include="Views\Components\Pages\Weather.razor" />
     <AdditionalFiles Include="Views\Components\Routes.razor" />
     <AdditionalFiles Include="Views\Components\_Imports.razor" />
   </ItemGroup>
@@ -35,6 +32,7 @@
     <PackageReference Include="Google.Cloud.Firestore" Version="4.2.0" />
     <PackageReference Include="Google.GenAI" Version="1.6.1" />
     <PackageReference Include="MatBlazor" Version="2.10.0" />
+    <PackageReference Include="Moq" Version="4.20.72" />
     <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
   </ItemGroup>
 

@@ -1,3 +1,9 @@
+using NovaChat.Controllers;
+using NovaChat.Controllers.Account;
+using NovaChat.Controllers.Interfaces;
+using NovaChat.Fakes;
+using NovaChat.Model.Account;
+using NovaChat.Model.Interfaces;
 using NovaChat.Views.Components;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -5,6 +11,15 @@ var builder = WebApplication.CreateBuilder(args);
 // Add services to the container.
 builder.Services.AddRazorComponents()
     .AddInteractiveServerComponents();
+
+// Program.cs
+builder.Services.AddScoped<IConverter<UserModel, Dictionary<string, object>>, FakeConvertUserModelToDict>();
+builder.Services.AddScoped<IUpdateService<UserModel>, FakeUserRepository>();
+builder.Services.AddScoped<GlobalViewModel, GlobalViewModel>();
+builder.Services.AddScoped<IUserDialogViewModel, FakeUserDialogViewModel>();
+builder.Services.AddScoped<ILanguageSelectDialogViewModel, FakeLanguageSelectDialogViewModel>();
+builder.Services.AddScoped<IInputBoxViewModel, FakeInputBoxViewModel>();
+
 
 var app = builder.Build();
 
