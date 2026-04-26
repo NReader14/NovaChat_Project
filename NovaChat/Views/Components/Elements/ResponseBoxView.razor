@@ -1,0 +1,50 @@
+@using MatBlazor
+<style>
+    #responsebox {
+        background-color: #647B96
+    }
+    
+    #responsebox-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+    
+    #responsebox-bar button {
+        color: white;
+    }
+
+    @@media (min-width: 600px) {
+        #responsebox {
+            width: 66% !important;
+        }
+    }
+
+    @@media (max-width: 600px) {
+        #responsebox {
+            width: 100% !important;
+        }
+    }
+    
+    button {
+        background-color: #647B96 !important;
+    }
+</style>
+
+<div class="chatbox" id="responsebox">
+    <div class="chatbox-bar" id="responsebox-bar">
+        <div>@DateTime</div>
+        <MatButton OnClick="@OnTranslateClick">Translate</MatButton>
+    </div>
+    <div class="chat-content">@Input</div>
+</div>
+
+@code {
+    [Parameter] public string DateTime { get; set; } = "";
+    
+    [Parameter]
+    public required string Input { get; set; }
+    
+    [Parameter]
+    public EventCallback<MouseEventArgs> OnTranslateClick { get; set; }
+}
