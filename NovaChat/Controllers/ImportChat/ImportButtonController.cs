@@ -1,17 +1,15 @@
 using NovaChat.Model.Dialog;
-using NovaChat.Views.ImportChat;
+using NovaChat.Model.Interfaces;
 
 namespace NovaChat.Controllers.ImportChat;
 
 public class ImportButtonController
 {
-    private DialogRepository _repository;
-    private ImportButtonView _view;
+    private IInsertService<DialogModel> _repository;
 
-    public ImportButtonController(DialogRepository repository, ImportButtonView view)
+    public ImportButtonController(IInsertService<DialogModel> repository)
     {
         _repository = repository;
-        _view = view;
     }
 
     public async Task ImportChat()

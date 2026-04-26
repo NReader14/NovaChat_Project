@@ -1,7 +1,44 @@
 ﻿@page "/"
+@using NovaChat.Controllers.OfflineStorage
+@using NovaChat.Views.Components.Elements
+@inject SaveButtonController SaveController
 
-<PageTitle>Home</PageTitle>
+<style>
+    #content {
+        display: flex;
+        flex-direction: column;
+        height: calc(100vh - 64px); 
+        overflow: hidden;
+    }
 
-<h1>Hello, world!</h1>
+    #top-section {
+        padding: 20px;
+        display: flex;
+        justify-content: space-between;
+        flex-shrink: 0;
+    }
+    
+    .chat, #chat-section {
+        margin: 20px;
+    }
 
-Welcome to your new app.
+    #chat-section {
+        background-color: #CBCBCB;
+        flex-grow: 1; 
+        overflow-y: auto;
+        border-radius: 10px;
+    }
+    
+</style>
+
+<div id="content">
+    <div id="top-section">
+        <NovaButtonView OnClick="@(() => SaveController.Save())">Export</NovaButtonView>
+        <NovaButtonView>Settings</NovaButtonView>
+    </div>
+    <div id="chat-section">
+        
+    </div>
+    <InputBoxView ></InputBoxView>
+</div>
+

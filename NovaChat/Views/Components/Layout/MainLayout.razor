@@ -1,22 +1,70 @@
 ﻿@using MatBlazor
+@using NovaChat.Controllers
+@using NovaChat.Views.Components.Elements
+@using NovaChat.Views.Components.Pages
+@rendermode InteractiveServer
+@implements IDisposable
 @inherits LayoutComponentBase
+@inject GlobalViewModel ViewModel
+
+<style>
+    .mdc-top-app-bar section {
+        width: 100%;
+    }
+    
+    .mdc-top-app-bar section:nth-child(2) {
+        justify-content: center;
+    }
+    
+    @@media (min-width: 600px) {
+        .mdc-top-app-bar section:first-child > button {
+            display: flex;
+        }
+    }
+</style>
 
 <MatThemeProvider Theme="@theme1">
-    <div class="page">
-        <div class="sidebar">
-            <NavMenu />
-        </div>
-
-        <main>
-            <div class="top-row px-4">
-                <a href="https://learn.microsoft.com/aspnet/core/" target="_blank">About</a>
-            </div>
-
-            <article class="content px-4">
-                @Body
-            </article>
-        </main>
-    </div>
+    @* <div class="page"> *@
+    @*     <div class="sidebar"> *@
+    @*         <NavMenu /> *@
+    @*     </div> *@
+    @* *@
+    @*     <main> *@
+    @*         <div class="top-row px-4"> *@
+    @*             <a href="https://learn.microsoft.com/aspnet/core/" target="_blank">About</a> *@
+    @*         </div> *@
+    @* *@
+    @*         <article class="content px-4"> *@
+    @*             @Body *@
+    @*         </article> *@
+    @*     </main> *@
+    @* </div> *@
+    
+    <MatDrawerContainer >
+        <MatDrawer @bind-Opened="@ViewModel.DrawerIsOpen">
+            <Drawer></Drawer>
+        </MatDrawer>
+        <MatDrawerContent>
+            <MatAppBarContainer>
+                <MatAppBar Fixed="true">
+                    <MatAppBarRow>
+                        <MatAppBarSection>
+                            <MatIconButton Icon="menu" OnClick="@(() => ViewModel.TapDrawer())"></MatIconButton>
+                        </MatAppBarSection>
+                        <MatAppBarSection>
+                            <MatAppBarTitle>NovaChat</MatAppBarTitle>
+                        </MatAppBarSection>
+                        <MatAppBarSection Align="@MatAppBarSectionAlign.End">
+                            <MatAppBarTitle>Date + Time</MatAppBarTitle>
+                        </MatAppBarSection>
+                    </MatAppBarRow>
+                </MatAppBar>
+                <MatAppBarContent>
+                    @Body
+                </MatAppBarContent>
+            </MatAppBarContainer> 
+        </MatDrawerContent>
+    </MatDrawerContainer>
 </MatThemeProvider>
 
 
@@ -32,4 +80,15 @@
     {
         Primary = "#7395CE",
     };
+
+    protected override void OnInitialized()
+    {
+        base.OnInitialized();
+        ViewModel.OnStateChanged += StateHasChanged;
+    }
+
+    public void Dispose()
+    {
+        ViewModel.OnStateChanged -= StateHasChanged;
+    }
 }

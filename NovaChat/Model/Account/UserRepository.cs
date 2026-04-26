@@ -1,4 +1,4 @@
-using NovaChat.Controllers.Shared;
+using NovaChat.Controllers.Interfaces;
 using NovaChat.Model.Interfaces;
 
 namespace NovaChat.Model.Account;
@@ -18,11 +18,6 @@ public class UserRepository : IUpdateService<UserModel>, IReadService<string, Us
     }
 
     public async Task<UserModel> Read(string id)
-    {
-        throw new NotImplementedException();
-    }
-
-    public Task<string> Read(UserModel data)
     {
         throw new NotImplementedException();
     }

@@ -1,6 +1,7 @@
 using NovaChat.Controllers;
 using NovaChat.Controllers.Account;
 using NovaChat.Controllers.Interfaces;
+using NovaChat.Controllers.OfflineStorage;
 using NovaChat.Fakes;
 using NovaChat.Model.Account;
 using NovaChat.Model.Interfaces;
@@ -19,6 +20,8 @@ builder.Services.AddScoped<GlobalViewModel, GlobalViewModel>();
 builder.Services.AddScoped<IUserDialogViewModel, FakeUserDialogViewModel>();
 builder.Services.AddScoped<ILanguageSelectDialogViewModel, FakeLanguageSelectDialogViewModel>();
 builder.Services.AddScoped<IInputBoxViewModel, FakeInputBoxViewModel>();
+
+builder.Services.AddScoped<SaveButtonController>();
 
 
 var app = builder.Build();

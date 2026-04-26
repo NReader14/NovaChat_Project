@@ -1,6 +1,10 @@
 @page "/Views"
-@rendermode InteractiveServer
+
+@using NovaChat.Controllers.Interfaces
 @using NovaChat.Views.Components.Elements
+
+@inject IUserDialogViewModel userDialogViewModel
+@inject ILanguageSelectDialogViewModel languageSelectDialogViewModel
 
 <h3>Views</h3>
 
@@ -10,6 +14,10 @@
 
 <Sandbox Name="NovaInputView" Complete="true">
     <NovaInputView Label="NovaInputView" ></NovaInputView>
+</Sandbox>
+
+<Sandbox Name="NovaDateInputView">
+    <NovaDateInputView></NovaDateInputView>
 </Sandbox>
 
 @* <Sandbox Name="ImportButtonView"> *@
@@ -22,12 +30,8 @@
     </DialogBoxView>
 </Sandbox>
 
-<Sandbox Name="ChatboxViewOld">
-    <ChatboxViewOld DateTime="25/04/2026 06:07" Input="ChatboxView"></ChatboxViewOld>
-</Sandbox>
-
-<Sandbox Name="ChatboxView">
-    <ChatboxView DateTime="25/04/2026 06:07" Input="ChatboxView"></ChatboxView>
+<Sandbox Name="InputBoxView">
+    <InputBoxView></InputBoxView>
 </Sandbox>
 
 <Sandbox Name="PromptBoxView">
@@ -35,11 +39,19 @@
 </Sandbox>
 
 <Sandbox Name="ResponseBoxView">
-    <ResponseBoxView DateTime="25/04/2026 06:07" Input="ResponseBoxView: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla vel velit congue, fermentum augue vitae, varius turpis. Nulla congue elit tincidunt posuere ultricies. Donec eu cursus risus. Morbi et sollicitudin metus, nec eleifend enim. Donec placerat odio risus. Sed tristique libero in erat pellentesque feugiat. Vivamus quis nisi pharetra enim venenatis varius.
+    <ResponseBoxView DateTime="25/04/2026 06:07" OnTranslateClick="@(() => UiClick("ResponseBoxView"))" Input="ResponseBoxView: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla vel velit congue, fermentum augue vitae, varius turpis. Nulla congue elit tincidunt posuere ultricies. Donec eu cursus risus. Morbi et sollicitudin metus, nec eleifend enim. Donec placerat odio risus. Sed tristique libero in erat pellentesque feugiat. Vivamus quis nisi pharetra enim venenatis varius.
 
 Duis ut congue nulla, id pretium risus. Integer at lectus eget turpis molestie porttitor eget id ligula. Nunc pharetra fringilla purus eget ullamcorper. Proin viverra velit nec ante posuere commodo. Integer tempus, dolor sit amet dictum dignissim, turpis dui rutrum odio, at fermentum quam risus at velit. Pellentesque neque nisi, condimentum ut aliquet ut, sodales eget nibh. Fusce at nunc vitae diam porta porta. Integer quis odio at dolor dictum feugiat. Morbi mattis nisl nec turpis feugiat, et porttitor ex ornare.
 
 In tincidunt ligula eu placerat posuere. Aliquam quis lorem et massa egestas ullamcorper at quis enim. Nullam vehicula ipsum a condimentum suscipit. Interdum et malesuada fames ac ante ipsum primis in faucibus. Aliquam risus massa, tristique quis consectetur et, gravida id ante. Nulla varius nisl et vehicula ultrices. Nam aliquet lorem id venenatis scelerisque. Sed ut nunc accumsan, viverra leo pellentesque, commodo ante. Orci varius natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus. Cras viverra, dui eu cursus mollis, sapien elit laoreet arcu, sed accumsan augue sapien ut sem. Nam pulvinar dui sodales felis elementum convallis. Nam a aliquam lectus. Donec vitae tellus at nisi facilisis pulvinar ut sit amet urna. Proin sed metus sed diam venenatis lacinia eget id magna."></ResponseBoxView>
+</Sandbox>
+
+<Sandbox Name="LanguageSelectView (Unselected)">
+    <LanguageSelectView Emoji="🇬🇧" Language="English" OnSelect="@(() => UiClick("LanguageSelectView"))"></LanguageSelectView>
+</Sandbox>
+
+<Sandbox Name="LanguageSelectView (Selected)">
+    <LanguageSelectView Emoji="🇬🇧" Language="English" OnSelect="@(() => UiClick("LanguageSelectView"))" Selected="true"></LanguageSelectView>
 </Sandbox>
 
 <Sandbox Name="LanguageRadioView">
@@ -51,8 +63,15 @@ In tincidunt ligula eu placerat posuere. Aliquam quis lorem et massa egestas ull
 </Sandbox>
 
 <Sandbox Name="UserDialogView">
-    <UserDialogView />
+    <NovaButtonView OnClick="@(() => userDialogViewModel.OpenDialog())">Click for Dialog</NovaButtonView>
+    <UserDialogView/>
 </Sandbox>
+
+<Sandbox Name="LanguageSelectDialogView">
+    <NovaButtonView OnClick="@(() => languageSelectDialogViewModel.OpenDialog())">Click for Dialog</NovaButtonView>
+</Sandbox>
+
+
 
 
 

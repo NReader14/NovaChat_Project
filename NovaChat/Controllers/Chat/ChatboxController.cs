@@ -14,9 +14,8 @@ public class ChatboxController
     private ChatboxView _chatboxView;
     private LanguageSelectDialogView _languageSelectDialogView;
 
-    public ChatboxController(LanguageEnum? selectedLanguage, string originalContent, string displayContent, ITranslateService<LanguageEnum> repository, ChatboxState state, ChatboxView chatboxView, LanguageSelectDialogView languageSelectDialogView)
+    public ChatboxController(string originalContent, string displayContent, ITranslateService<LanguageEnum> repository, ChatboxState state, ChatboxView chatboxView, LanguageSelectDialogView languageSelectDialogView)
     {
-        _selectedLanguage = selectedLanguage;
         _originalContent = originalContent;
         _displayContent = displayContent;
         _repository = repository;
