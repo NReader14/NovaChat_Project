@@ -1,5 +1,6 @@
 using System;
-namespace NovaChat.Account.PasswordComplexity;
+using NovaChat.Controllers.Interfaces;
+namespace NovaChat.Controllers.Checkers;
 
 public class LengthChecker : IChecker<string>
 {

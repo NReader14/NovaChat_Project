@@ -1,8 +1,9 @@
 using System;
+using NovaChat.Controllers.Interfaces;
 
-namespace NovaChat.Account.PasswordComplexity;
+namespace NovaChat.Controllers.Checkers;
 
-public class NumericChecker : IChecker<string>
+public class UppercaseChecker : IChecker<string>
 {
     public bool Check(string val)
     {
