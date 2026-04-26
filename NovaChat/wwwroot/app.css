@@ -49,3 +49,16 @@ h1:focus {
 .darker-border-checkbox.form-check-input {
     border-color: #929292;
 }
+
+/* Custom CSS */
+.chatbox .chatbox-bar {
+    padding: 10px 10px 0 10px !important;
+}
+
+.chatbox .chat-content {
+    padding: 10px !important;
+}
+
+.chatbox * {
+    color: #fff !important;
+}
