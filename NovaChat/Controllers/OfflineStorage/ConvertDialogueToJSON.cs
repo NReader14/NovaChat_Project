@@ -8,8 +8,11 @@ namespace NovaChat.Controllers.OfflineStorage
     {
         public JObject Convert(DialogModel Dialog)
         {
-            // TODO Implement
-            throw new NotImplementedException();
+            JObject jsonObject = new JObject
+            {
+                
+            };
+            return jsonObject;
         }
     }
 }

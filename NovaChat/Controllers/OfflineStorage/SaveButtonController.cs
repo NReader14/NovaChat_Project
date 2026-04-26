@@ -9,11 +9,14 @@ namespace NovaChat.Controllers.OfflineStorage
     {
         private IButton _view;
         private SaveStateEnum _state;
+        private DialogModel _dialog;
 
-        SaveButtonController(IButton view, SaveStateEnum state, DialogModel dialog)
+
+        public SaveButtonController(IButton view, SaveStateEnum state, DialogModel dialog)
         {
             _view = view;
             _state = state;
+            _dialog = dialog;
         }
         private void Save()
         {
