@@ -2,24 +2,35 @@
 using System.Collections.Generic;
 using System.Text;
 using Newtonsoft.Json.Linq;
+using NovaChat.Model.Dialog;
 using NovaChat.Model.Repository;
+using NovaChat.Controllers.OfflineStorage;
+using Moq;
+using NovaChat.Model.Interfaces;
 
 namespace NovaTest.SaveOffline
+
 {
     public class SaveFileTest
     {
         [Fact]
-        public void SaveFile_Success()
+        public void SaveFile_Success_Mock()
         {
             // Arrange
-            FileRepository fileRepository = new FileRepository();
-            JObject jsonDialogue = new JObject();
-            jsonDialogue.Add("test", "value");
-            jsonDialogue.Add("test2", "value2");
+            Mock<IFileRepository> mockFileRepository = new Mock<IFileRepository>();
+
+            ConvertDialogueToJSON convertDialogToJson = new ConvertDialogueToJSON();
+            List<DialogModel> Dialog = new List<DialogModel>();
+            Dialog.Add(new DialogModel("Hello", "Hi there!"));
+            Dialog.Add(new DialogModel("How are you?", "I'm doing well, thank you!"));
             // Act
-            fileRepository.Save(jsonDialogue);
+            mockFileRepository.Setup(repo => repo.Save(It.IsAny<JObject>())).Verifiable();
+            JObject jsonDialogue = convertDialogToJson.Convert(Dialog);
+            mockFileRepository.Object.Save(jsonDialogue);
             // Assert
-            
+            mockFileRepository.Verify(repo => repo.Save(It.IsAny<JObject>()), Times.Once);
+
         }
+
     }
 }

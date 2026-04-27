@@ -1,6 +1,8 @@
 ﻿using Moq;
+using Newtonsoft.Json.Linq;
 using NovaChat.Controllers.OfflineStorage;
 using NovaChat.Model.Dialog;
+using NovaChat.Model.Interfaces;
 using NovaChat.Model.Repository;
 using System;
 using System.Collections.Generic;
@@ -15,13 +17,12 @@ namespace NovaTest.SaveOffline
         {
             //Arrange 
             SaveDialogue saveDialog;
-            DialogModel dialogModel;
-            dialogModel = new DialogModel();
-            Mock<FileRepository> mockSaveDialog = new Mock<FileRepository>();
-            mockSaveDialog.Setup(x => x.Save(It.IsAny<Newtonsoft.Json.Linq.JObject>())).Verifiable();
-
+            List<DialogModel> dialogModel;
+            dialogModel = new List<DialogModel>();
+           FileRepository fileRepository = new FileRepository();
             saveDialog = new SaveDialogue();
-            saveDialog.SaveDialog(dialogModel, mockSaveDialog.Object);
+            //Act
+            saveDialog.SaveDialog(dialogModel, fileRepository);
             //Assert
 
         }

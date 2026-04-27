@@ -1,5 +1,6 @@
 ﻿using NovaChat.Model.Dialog;
 using NovaChat.Model.Enums;
+using NovaChat.Model.Interfaces;
 using NovaChat.Model.Repository;
 
 namespace NovaChat.Controllers.OfflineStorage
@@ -20,10 +21,10 @@ namespace NovaChat.Controllers.OfflineStorage
         
         public void Save()
         {
+            
             // TODO Implement
-            SaveDialogue saveDialogue = new SaveDialogue();
-            FileRepository fileRepository = new FileRepository();
-            saveDialogue.SaveDialog(new DialogModel(), fileRepository);
+
+            saveDialogue.SaveDialog();
         }
     }
 }
