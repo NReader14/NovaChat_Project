@@ -26,6 +26,7 @@ public class PasswordComplexityCheckerTest
     [InlineData("p@55word")]
     [InlineData("P@ssword")]
     [InlineData("Pas5w0rd")]
+    [InlineData("123345678?")]
     public void Complexity_False(string passwd)
     {
         // Arrange
