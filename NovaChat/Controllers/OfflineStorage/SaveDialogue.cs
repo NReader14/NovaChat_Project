@@ -1,4 +1,5 @@
 ﻿using Newtonsoft.Json.Linq;
+using NovaChat.Fakes;
 using NovaChat.Model.Dialog;
 using NovaChat.Model.Interfaces;
 using NovaChat.Model.Repository;
@@ -8,10 +9,12 @@ namespace NovaChat.Controllers.OfflineStorage
     public class SaveDialogue
     {
       public void SaveDialog()
-        { 
+        {
+            IReadService<string,List<DialogModel>> readService;
             IFileRepository fileRepository = new FileRepository();
             List<DialogModel> dialogs;
-            DialogRepository dialogRepository;
+           FakeDialogReposRead fakeDialogReposReader = new FakeDialogReposRead();
+            dialogs = fakeDialogReposReader.Read("hello").Result;
 
             ConvertDialogueToJSON convertDialogToJson = new ConvertDialogueToJSON();
             fileRepository.Save(convertDialogToJson.Convert(dialogs));

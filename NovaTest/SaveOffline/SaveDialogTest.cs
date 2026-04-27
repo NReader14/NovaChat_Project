@@ -22,7 +22,7 @@ namespace NovaTest.SaveOffline
            FileRepository fileRepository = new FileRepository();
             saveDialog = new SaveDialogue();
             //Act
-            saveDialog.SaveDialog(dialogModel, fileRepository);
+            saveDialog.SaveDialog();
             //Assert
 
         }

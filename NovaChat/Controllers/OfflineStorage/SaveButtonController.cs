@@ -23,7 +23,7 @@ namespace NovaChat.Controllers.OfflineStorage
         {
             
             // TODO Implement
-
+            SaveDialogue saveDialogue = new SaveDialogue();
             saveDialogue.SaveDialog();
         }
     }
