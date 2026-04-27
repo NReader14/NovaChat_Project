@@ -20,6 +20,7 @@ builder.Services.AddScoped<GlobalViewModel, GlobalViewModel>();
 builder.Services.AddScoped<IUserDialogViewModel, FakeUserDialogViewModel>();
 builder.Services.AddScoped<ILanguageSelectDialogViewModel, FakeLanguageSelectDialogViewModel>();
 builder.Services.AddScoped<IInputBoxViewModel, FakeInputBoxViewModel>();
+builder.Services.AddScoped<IChatListViewModel, FakeChatListViewModel>();
 
 builder.Services.AddScoped<SaveButtonController>();
 

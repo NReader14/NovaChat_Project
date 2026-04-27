@@ -1,16 +1,31 @@
 @using MatBlazor
+@using NovaChat.Controllers.Interfaces
+@implements NovaChat.Views.Interfaces.IView
+@inject IChatListViewModel ViewModel
 
 <MatNavMenu>
     <MatNavItem Title="New Chat">New Chat</MatNavItem>
+    <MatNavItem Title="Import Chat" OnClick="@(() => ViewModel.ImportChat())">Import Chat</MatNavItem>
     <MatDivider></MatDivider>
     <div style="margin-left: 16px">Recent Chats</div>
-    @* <MatVirtualScroll style="height: 500px;" ItemType="string" ItemHeight="50"> *@
-    @*     <MatNavItem>Test</MatNavItem> *@
-    @* *@
-    @* </MatVirtualScroll> *@
+    <MatVirtualScroll style="height: 500px;" ItemType="string" ItemHeight="50" Items="@ViewModel.Chats" Context="item">
+        <ItemTemplate>
+            @item
+        </ItemTemplate>
+
+    </MatVirtualScroll>
     
 </MatNavMenu>
 
 @code {
+    protected override void OnInitialized()
+    {
+        ViewModel.OnStateChanged += StateHasChanged;
+    }
+
+    public void Dispose()
+    {
+        ViewModel.OnStateChanged -= StateHasChanged;
+    }
 
 }
