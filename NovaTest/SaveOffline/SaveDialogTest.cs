@@ -17,10 +17,11 @@ namespace NovaTest.SaveOffline
             SaveDialogue saveDialog;
             DialogModel dialogModel;
             dialogModel = new DialogModel();
-            Mock mockSaveDialog = new Mock<FileRepository>();
-            //Act
+            Mock<FileRepository> mockSaveDialog = new Mock<FileRepository>();
+            mockSaveDialog.Setup(x => x.Save(It.IsAny<Newtonsoft.Json.Linq.JObject>())).Verifiable();
+
             saveDialog = new SaveDialogue();
-            saveDialog.SaveDialog(dialogModel);
+            saveDialog.SaveDialog(dialogModel, mockSaveDialog.Object);
             //Assert
 
         }
