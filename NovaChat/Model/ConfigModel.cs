@@ -1,4 +1,5 @@
-﻿using NovaChat.Model.Enums;
+﻿// Author Zoe Gough 
+using NovaChat.Model.Enums;
 
 namespace NovaChat.Model
 {
