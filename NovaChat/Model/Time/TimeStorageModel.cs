@@ -8,11 +8,13 @@ namespace NovaChat.Model.Time
 
         public TimeSpan retrieveOffset()
         {
+            // Returns offset stored in variable
             return timeOffset;
         }
 
         public void storeOffset(TimeSpan offset)
         {
+            // Saves time in variable
            timeOffset = offset;
         }
     }

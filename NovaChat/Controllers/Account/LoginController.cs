@@ -6,6 +6,7 @@ namespace NovaChat.Controllers.Login
     {
         public void Login(string username, string password)
         {
+            //Faked Login
             Console.WriteLine("Login called");
         }
     }

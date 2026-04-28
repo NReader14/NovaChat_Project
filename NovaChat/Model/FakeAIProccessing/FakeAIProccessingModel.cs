@@ -29,18 +29,21 @@ namespace NovaChat.Model.FakeAIProccessing
 
         public string? DetectKeyWord(string message)
         {
+            //Filters out profanity from the user's message
             newMessage = _inputFilterModel.DetectKeyWord(message);
             if (newMessage == "Filtered")
             {
                 return newMessage;
             }
 
+            //Checks for any pre-set phrases
             newMessage = _presetCheckerModel.DetectKeyWord(message);
             if (newMessage != null)
             {
                 return newMessage;
             }
 
+            //Detects the mood of the message
             newMessage = _moodIdentifierModel.DetectKeyWord(message);
             switch (newMessage)
             {

@@ -10,8 +10,8 @@ namespace NovaChat.Model.FakeAIProccessing
 
         public FakeAIMessageRetrieverModel()
         {
-            var json = File.ReadAllText("messages.json");
-            _messages = JsonSerializer.Deserialize<List<FakeAIMessage>>(json)!;
+
+            _messages = JSONRetriever.Load<List<FakeAIMessage>>("jsons/messages.json");
         }
 
         public string retrieveMessage(int min, int max)
