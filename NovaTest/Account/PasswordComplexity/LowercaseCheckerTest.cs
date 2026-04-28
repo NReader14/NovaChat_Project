@@ -26,6 +26,7 @@ public class LowercaseCheckerTest
 
     [Theory]
     [InlineData("P@$$W0RD")]
+    [InlineData("123345678?")]
     public void Lowercase_False(string passwd)
     {
         // Arrange

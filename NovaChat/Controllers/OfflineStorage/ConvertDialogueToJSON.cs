@@ -1,18 +1,21 @@
-﻿using Newtonsoft.Json.Linq;
+﻿using Newtonsoft.Json;
+using Newtonsoft.Json.Linq;
 using NovaChat.Controllers.Interfaces;
 using NovaChat.Model.Dialog;
 
 namespace NovaChat.Controllers.OfflineStorage
 {
-    public class   ConvertDialogueToJSON : IConverter <DialogModel, JObject>
+    public class   ConvertDialogueToJSON : IConverter <List<DialogModel>, JObject>
     {
-        public JObject Convert(DialogModel Dialog)
+        public JObject Convert(List<DialogModel> dialogs)
         {
-            JObject jsonObject = new JObject
-            {
-                
-            };
-            return jsonObject;
+            String Jsonfile;
+            Jsonfile = JsonConvert.SerializeObject(dialogs,Formatting.Indented);
+            JArray JsonJArray = JArray.Parse(Jsonfile);
+            JObject ReturnValue = new JObject();
+            ReturnValue["dialogs"] = JsonJArray;
+            return ReturnValue;
+
         }
     }
 }
