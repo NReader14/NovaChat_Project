@@ -8,6 +8,7 @@ namespace NovaChat.Model.FakeAIProccessing
 
 public (int max, int min) proccessMessage(int messageGroup, bool includesNoun)
         {
+            // Happy Message Range
             if (messageGroup == 1)
             {
                 if (includesNoun)
@@ -19,6 +20,7 @@ public (int max, int min) proccessMessage(int messageGroup, bool includesNoun)
                     return (3, 5);
                 }
             }
+            // Angry Message Range
             else if (messageGroup == 2)
             {
                 if (includesNoun)
@@ -31,6 +33,7 @@ public (int max, int min) proccessMessage(int messageGroup, bool includesNoun)
                 }
 
             }
+            // Sad Message Range 
             else if (messageGroup == 3)
             {
                 if (includesNoun)
@@ -43,6 +46,7 @@ public (int max, int min) proccessMessage(int messageGroup, bool includesNoun)
                 }
 
             }
+            // Confused Message Range
             else if ( messageGroup == 4)
             {
                 if (includesNoun)
@@ -55,6 +59,7 @@ public (int max, int min) proccessMessage(int messageGroup, bool includesNoun)
                 }
 
             }
+            //Default
                 return (0, 0); 
         }
     }

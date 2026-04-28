@@ -29,12 +29,12 @@
   },
   {
     "id": 7,
-    "message": "I can't believe {noun} is causing you this much trouble!"
+    "message": "I can't believe {noun} is causing you this much trouble"
   },
   {
     "id": 8,
     "message": "{noun} would make anyone angry, that's awful!"
-  },
+  }
   {
     "id": 9,
     "message": "That sounds infuriating, I'd be livid!"
