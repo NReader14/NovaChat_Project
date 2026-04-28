@@ -1,13 +1,28 @@
+@*
+    // Author Zoe Gough 
+*@
 @using NovaChat.Controllers.ResetPassword
-@inject SubmitResetEmailController controller
-<DialogBoxView Title="SubmitResetEmail">
-    <NovaInputView Label="Email">
+@using NovaChat.Controllers.Interfaces
+@using NovaChat.Views.Interfaces
+@inject ISubmitResetEmail SubmitResetEmailController
+@implements IView
+<DialogBoxView Title="SubmitResetEmail" IsOpen="@SubmitResetEmailController.IsOpen">
+    <NovaInputView Text="@SubmitResetEmailController.Email" Label="Email">
 
     </NovaInputView>
-    <NovaButtonView onclick=@controller.SubmitResetEmail> 
+    <NovaButtonView onclick="@(() => SubmitResetEmailController.SubmitResetEmail())"> 
        Submit Email
     </NovaButtonView>
 </DialogBoxView>
 @code {
+
+ protected override void OnInitialized()
+    {
+        SubmitResetEmailController.OnStateChanged += StateHasChanged;
+    }
+    public void Dispose()
+    {
+        SubmitResetEmailController.OnStateChanged -= StateHasChanged;
+    }
     
 }

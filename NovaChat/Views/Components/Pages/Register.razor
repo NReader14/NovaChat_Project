@@ -2,6 +2,7 @@
 <PageTitle>Register</PageTitle>
 @page "/register"
 @inject RegistrationController RegistrationController
+@inject NavigationManager NavigationManager
 @rendermode InteractiveServer
 @code{
 	private string userName = "";
@@ -64,6 +65,7 @@
 		if (isSuccessful)
 		{
 			message = "Registration successful! You can now log in.";
+			NavigationManager.NavigateTo("/");
 		}
 		else
 		{

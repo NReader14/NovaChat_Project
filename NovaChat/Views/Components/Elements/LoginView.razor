@@ -2,6 +2,7 @@
 @using NovaChat.Views.Components.Elements
 @using NovaChat.Controllers.Interfaces
 @inject ILoginController loginController
+@inject NavigationManager NavigationManager
 
 @* toggle login visability *@
 @if (isVisible)
@@ -24,11 +25,13 @@
 
             @* Forget Password Link (Change how needed) *@
             <div class="text-center mt-2 mb-3">
-                <a href="#" class="text-primary text-decoration-none">Forgotten password</a>
+                <ResetButtonView>  </ResetButtonView>
             </div>
 
             <div class="d-grid">
                 <NovaButtonView OnClick="HandleLogin">Login</NovaButtonView>
+                <br/>
+                <NovaButtonView OnClick="@(() => NavigationManager.NavigateTo("/register"))">Register</NovaButtonView>
             </div>
 
         </div>

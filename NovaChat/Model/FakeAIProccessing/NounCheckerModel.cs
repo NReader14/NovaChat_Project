@@ -2,7 +2,7 @@
 
 namespace NovaChat.Model.FakeAIProccessing
 {
-    public class NounCheckerModel : ISetMessageProcessorModel
+    public class NounCheckerModel : IFakeAIProcessingModel
     {
         private readonly List<string> _nouns;
 

@@ -1,4 +1,5 @@
-﻿namespace NovaChat.Controllers.Interfaces
+﻿// Author Zoe Gough 
+namespace NovaChat.Controllers.Interfaces
 {
   
     public interface IChecker<T> // an interface for checking if a value meets a certain condition, used for password complexity checks

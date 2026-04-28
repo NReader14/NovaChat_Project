@@ -1,4 +1,5 @@
-﻿namespace NovaChat.Model.Enums
+﻿// Author Zoe Gough 
+namespace NovaChat.Model.Enums
 {
     public enum FontEnum
     {

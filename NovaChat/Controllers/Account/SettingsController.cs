@@ -1,4 +1,5 @@
-﻿using NovaChat.Controllers.Interfaces;
+﻿// Author Zoe Gough 
+using NovaChat.Controllers.Interfaces;
 using NovaChat.Views.Components;
 using NovaChat.Views.Components.Elements;
 namespace NovaChat.Controllers.Account
@@ -13,11 +14,13 @@ namespace NovaChat.Controllers.Account
         public void CloseSettings()
         {
             IsOpen = false;
+            OnStateChanged?.Invoke();
         }
 
         public void OpenDialog()
         {
             IsOpen = true;
+            OnStateChanged?.Invoke();
         }
     }
 }

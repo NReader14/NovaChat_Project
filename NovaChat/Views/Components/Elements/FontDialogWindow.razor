@@ -1,9 +1,15 @@
-﻿@using NovaChat.Controllers.Interfaces;
+﻿@*
+    Author Zoe Gough and Connor Hay
+*@
+@using NovaChat.Controllers.Interfaces;
 @using NovaChat.Model.Enums;
 @using NovaChat.Views.Interfaces;
+@using NovaChat.Model.Fonts;
 @implements IView
 @inject IFontViewModel ViewModel
+@inject TranslateFont Theme; 
 
+<DialogBoxView Title="Font Settings" IsOpen="@ViewModel.IsOpen">
 
     <div>
         <FontSelectView Font="Helvetica" OnSelect="@(() => ViewModel.SelectFont(FontEnum.Helvetica))" Selected="@(ViewModel.SelectedFont == FontEnum.Helvetica)"></FontSelectView>
@@ -16,17 +22,23 @@
     <FontSizeView>
 
     </FontSizeView>
-<NovaButtonView OnClick="@(() => ViewModel.FontChange(ViewModel.SelectedFont, 12))">Submit</NovaButtonView>
-
+<NovaButtonView OnClick="@(() => ViewModel.FontChange(ViewModel.SelectedFont, ViewModel.SelectedFontSize))">Submit</NovaButtonView>
+</DialogBoxView>
 @code {
     protected override void OnInitialized()
     {
         ViewModel.OnStateChanged += StateHasChanged;
+        ViewModel.OnAppearanceChanged += ApplyTheme;
     }
 
-    
+
     public void Dispose()
     {
         ViewModel.OnStateChanged -= StateHasChanged;
     }
+
+    private async Task ApplyTheme() =>
+        // Push the current MVVM model into CSS variables
+        await Theme.ApplyAsync(ViewModel.SelectedFont, ViewModel.SelectedFontSize);
+
 }

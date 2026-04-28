@@ -1,4 +1,6 @@
-﻿using NovaChat.Model.Interfaces;
+﻿// Author Zoe Gough 
+using NovaChat.Model.Fonts;
+using NovaChat.Model.Interfaces;
 
 namespace NovaChat.Model.Repository
 {

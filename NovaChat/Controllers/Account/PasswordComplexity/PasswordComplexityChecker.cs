@@ -1,8 +1,10 @@
+// Author Zoe Gough 
+using System;
+using NovaChat.Controllers.Checkers;
 using NovaChat.Controllers.Interfaces;
 
 namespace NovaChat.Controllers.Account.PasswordComplexity;
 
-using NovaChat.Controllers.Checkers;
 public class PasswordComplexityChecker : IChecker<string>
 {
     public bool Check(string val) // checks if the password meets the complexity requirements (length, uppercase, lowercase, numeric, special character)

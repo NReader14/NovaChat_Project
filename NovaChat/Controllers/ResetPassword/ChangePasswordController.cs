@@ -1,4 +1,5 @@
-﻿using NovaChat.Views.Components.Elements.Interfaces;
+﻿// Author Zoe Gough 
+using NovaChat.Views.Components.Elements.Interfaces;
 
 namespace NovaChat.Controllers.ResetPassword
 {
@@ -9,7 +10,7 @@ namespace NovaChat.Controllers.ResetPassword
         {
             // TODO Implement
             SubmitReset submitReset = new SubmitReset();
-            submitReset.Submit();
+            submitReset.Submit("Hello@Email.com");
         }
     }
 }

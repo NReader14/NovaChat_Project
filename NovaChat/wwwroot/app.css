@@ -1,7 +1,9 @@
-html, body {
-    font-family: var(--app-FontEnum, Helvetica, Arial, sans-serif); 
-    font-size: var(--app-FontSizeEnum,100%);
 
+
+
+html, body {
+    font-family: var(--app-FontEnum, Helvetica, Arial, sans-serif);
+    font-size: var(--app-FontSizeEnum,100%);
 }
 
 a, .btn-link {

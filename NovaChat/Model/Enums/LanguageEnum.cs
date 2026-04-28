@@ -1,3 +1,4 @@
+// Author Zoe Gough 
 namespace NovaChat.Model.Enums;
 
 public enum LanguageEnum
