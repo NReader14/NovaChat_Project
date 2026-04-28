@@ -58,7 +58,7 @@ public class UserDialogViewModelTest
         // Arrange
         Mock<UserRepository> mockUserRepository = new Mock<UserRepository>();
         mockUserRepository.Setup(m => m.Update(It.IsAny<UserModel>()));
-        UserDialogViewModel viewModel = new UserDialogViewModel(mockUserRepository.Object);
+        UserDialogViewModel viewModel = new UserDialogViewModel(mockUserRepository.Object, It.IsAny<UserModel>());
         
         // Act
         viewModel.SubmitDetails();

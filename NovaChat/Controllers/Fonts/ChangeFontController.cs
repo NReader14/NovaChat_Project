@@ -46,6 +46,7 @@ namespace NovaChat.Controllers.Fonts
         public void SelectFont(FontEnum font)
         {
            _SelectedFont = font;
+           OnStateChanged?.Invoke();
         }
 
 

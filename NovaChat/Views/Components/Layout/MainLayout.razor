@@ -1,11 +1,13 @@
 ﻿@using MatBlazor
 @using NovaChat.Controllers
+@using NovaChat.Controllers.Interfaces
 @using NovaChat.Views.Components.Elements
 @using NovaChat.Views.Components.Pages
 @rendermode InteractiveServer
 @implements IDisposable
 @inherits LayoutComponentBase
 @inject GlobalViewModel ViewModel
+@inject IFontViewModel FontViewModel
 
 <style>
     .mdc-top-app-bar section {
@@ -20,6 +22,10 @@
         .mdc-top-app-bar section:first-child > button {
             display: flex;
         }
+    }
+    
+    * {
+        font: @FontViewModel.SelectedFont.ToString() !important;
     }
 </style>
 
@@ -85,10 +91,12 @@
     {
         base.OnInitialized();
         ViewModel.OnStateChanged += StateHasChanged;
+        FontViewModel.OnStateChanged += StateHasChanged;
     }
 
     public void Dispose()
     {
         ViewModel.OnStateChanged -= StateHasChanged;
+        FontViewModel.OnStateChanged -= StateHasChanged;
     }
 }

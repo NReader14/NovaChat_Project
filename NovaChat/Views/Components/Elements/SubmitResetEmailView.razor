@@ -4,8 +4,9 @@
 @using NovaChat.Controllers.ResetPassword
 @using NovaChat.Controllers.Interfaces
 @using NovaChat.Views.Interfaces
-@inject ISubmitResetEmail SubmitResetEmailController
+
 @implements IView
+@inject ISubmitResetEmail SubmitResetEmailController
 <DialogBoxView Title="SubmitResetEmail" IsOpen="@SubmitResetEmailController.IsOpen">
     <NovaInputView Text="@SubmitResetEmailController.Email" Label="Email">
 

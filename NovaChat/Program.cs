@@ -40,11 +40,12 @@ builder.Services.AddServerSideBlazor();
 builder.Services.AddScoped<ChatController>();
 
 // Program.cs
+builder.Services.AddScoped<UserModel, FakeUserModel>();
 builder.Services.AddScoped<IConverter<UserModel, Dictionary<string, object>>, FakeConvertUserModelToDict>();
 builder.Services.AddScoped<IUpdateService<UserModel>, FakeUserRepository>();
 builder.Services.AddScoped<IInsertService<DialogModel>, FakeDialogRepository>();
 builder.Services.AddScoped<GlobalViewModel, GlobalViewModel>();
-builder.Services.AddScoped<IUserDialogViewModel, FakeUserDialogViewModel>();
+builder.Services.AddScoped<IUserDialogViewModel, UserDialogViewModel>();
 builder.Services.AddScoped<ILanguageSelectDialogViewModel, FakeLanguageSelectDialogViewModel>();
 builder.Services.AddScoped<IInputBoxViewModel, FakeInputBoxViewModel>();
 builder.Services.AddScoped<IChatListViewModel, FakeChatListViewModel>();
