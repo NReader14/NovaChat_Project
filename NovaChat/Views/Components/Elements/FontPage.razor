@@ -1,0 +1,32 @@
+﻿@using NovaChat.Controllers.Interfaces;
+@using NovaChat.Model.Enums;
+@using NovaChat.Views.Interfaces;
+@implements IView
+@inject IFontViewModel ViewModel
+<DialogBoxView>
+
+    <div>
+        <FontSelectView Font="Helvetica" OnSelect="@(() => ViewModel.SelectFont(FontEnum.Helvetica))" Selected="@(ViewModel.SelectedFont == FontEnum.Helvetica)"></FontSelectView>
+        <FontSelectView Font="Times New Roman" OnSelect="@(() => ViewModel.SelectFont(FontEnum.TimesNewRoman))" Selected="@(ViewModel.SelectedFont == FontEnum.TimesNewRoman)"></FontSelectView>
+        <FontSelectView Font="Orbitron" OnSelect="@(() => ViewModel.SelectFont(FontEnum.Orbitron))" Selected="@(ViewModel.SelectedFont == FontEnum.Orbitron)"></FontSelectView>
+        <FontSelectView Font="Roboto" OnSelect="@(() => ViewModel.SelectFont(FontEnum.Roboto))" Selected="@(ViewModel.SelectedFont == FontEnum.Roboto)"></FontSelectView>
+        <FontSelectView Font="Bitcount Grid Doubble"  OnSelect="@(() => ViewModel.SelectFont(FontEnum.BitcountGridDoubble))" Selected="@(ViewModel.SelectedFont == FontEnum.BitcountGridDoubble)"></FontSelectView>
+        <NovaButtonView OnClick="@(() => ViewModel.FontChange())">Submit</NovaButtonView>
+    </div>
+    <FontSizeView>
+
+    </FontSizeView>
+    <NovaButtonView>Submit</NovaButtonView>
+</DialogBoxView>
+@code {
+    protected override void OnInitialized()
+    {
+        ViewModel.OnStateChanged += StateHasChanged;
+    }
+
+    
+    public void Dispose()
+    {
+        ViewModel.OnStateChanged -= StateHasChanged;
+    }
+}

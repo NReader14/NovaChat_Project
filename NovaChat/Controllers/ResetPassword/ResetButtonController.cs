@@ -4,15 +4,10 @@ namespace NovaChat.Controllers.ResetPassword
 {
     public class ResetButtonController
     {
-        private IButton _view;
-        public ResetButtonController(IButton view)
+
+        public void ResetPassword()
         {
-            _view = view;
-        }
-        private void ResetPassword()
-        {
-            // TODO Implement
-            throw new NotImplementedException();
+           Console.WriteLine("Reset Password button clicked");
         }
     }
 }

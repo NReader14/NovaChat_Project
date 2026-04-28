@@ -5,14 +5,16 @@ namespace NovaChat.Controllers.ResetPassword
     public class SubmitReset
     {
         FakeResetPassword _fakeResetPassword;
-         public SubmitReset(string email, string username)
+         public SubmitReset()
         {
-            _fakeResetPassword = new FakeResetPassword(email, username);
+            _fakeResetPassword = new FakeResetPassword();
         }
         
         public void Submit()
         {
-            _fakeResetPassword.ResetPassword();
+            string email = "";
+
+            _fakeResetPassword.ResetPassword(email);
         }
     }
 }
