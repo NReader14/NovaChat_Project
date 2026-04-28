@@ -2,7 +2,7 @@
 
 namespace NovaChat.Model.FakeAIProccessing
 {
-    public class InputFilterModel : ISetMessageProcessorModel
+    public class InputFilterModel : IFakeAIProcessingModel
     {
         private readonly List<string>? _filtered;
 

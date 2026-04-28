@@ -6,6 +6,7 @@ using NovaChat.Controllers.OfflineStorage;
 using NovaChat.Controllers.Time;
 using NovaChat.Fakes;
 using NovaChat.Model.Account;
+using NovaChat.Model.FakeAIProccessing;
 using NovaChat.Model.Interfaces;
 using NovaChat.Model.Time;
 using NovaChat.Views.Components;
@@ -28,6 +29,15 @@ builder.Services.AddSingleton<ITimeStorageModel, TimeStorageModel>();
 builder.Services.AddScoped<ITimeCalculatorModel, TimeCalculatorModel>();
 builder.Services.AddScoped<ITimeController, TimeController>();
 builder.Services.AddScoped<ILoginController, LoginController>();
+builder.Services.AddScoped<IFakeAIProcessingModel, FakeAIProccessingModel>();
+builder.Services.AddScoped<IFakeAIProcessingModel, InputFilterModel>();
+builder.Services.AddScoped<IFakeAIProcessingModel, MoodIdentifierModel>();
+builder.Services.AddScoped<IFakeAIProcessingModel, NounCheckerModel>();
+builder.Services.AddScoped<IFakeAIProcessingModel, PresetCheckerModel>();
+builder.Services.AddScoped<IFakeAIMessageProcessorModel, FakeAICalculationModel>();
+builder.Services.AddScoped<IFakeAIRetrieverModel, FakeAIMessageRetrieverModel>();
+
+
 
 builder.Services.AddScoped<SaveButtonController>();
 
