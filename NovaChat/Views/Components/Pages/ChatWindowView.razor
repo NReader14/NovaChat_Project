@@ -1,0 +1,95 @@
+﻿@namespace NovaChat.Views.Components
+@*Heading of the page and the page name*@
+<h3>ChatWindowView</h3>
+@page "/chatwindow"
+@rendermode InteractiveServer 
+@using NovaChat.Views.Components
+@inject ChatController Controller
+
+<div class="chat-container"> 
+	@*creating a chat room with a title and a message history box*@
+	<h3> NovaChat - Room </h3>
+	@*Message History box room which has the height, scroll border the colour and the padding the page should be*@
+	<div class="chat History-message" style="height:400px; overflow-y: scroll; border: 1px solid #ccc; padding:10px;">
+		<div class="message-content">Hello, how are you?</div>
+		@if (chatMessages.Count== 0)
+		{
+			<div class="message-content">No messages yet.</div>
+			<p> <em> No messages has been sent. Bet the first one to write in the chat!</em></p>
+		}
+		else
+		{
+			foreach (var message in chatMessages)
+			{
+				<div class="message-content">@message
+					<strong>@message.Sendername</strong> @message.Text
+				</div>
+			}
+		}
+	</div>
+	@*Input box for sending messages*@
+	<div class="chat-input" style="margin-top:10px;">
+		@*Current message is used to match with the code that is created.*@
+		<input type="text" @bind="currentMessage" placeholder="Type your message here..." style="width:80%; padding:5px;" />
+		<button @onclick="SendMessage" style="padding:5px 10px; margin-left:5px;">Send</button>
+	</div>
+</div> 
+@code {
+	//The chat window holds the history of the chat but using a real model
+	private List<ChatmessagePlaceHolder> chatMessages = new List<ChatmessagePlaceHolder>();
+	//The newMessage variable is used to bind the input box with sending messages and the method is used when they click send. 
+	private string currentMessage ="";
+	private async Task SendMessage()
+	{
+		@*If statement is used to create a return if the text box is empty and nothing is being written inside*@
+		if (string.IsNullOrWhiteSpace(currentMessage))
+		{
+			return; 
+		}
+		//Create a new message and it will then be added to the chat window history
+		var newMessage = new ChatmessagePlaceHolder
+			{
+				Sendername = "",
+				Text = currentMessage
+			};
+		currentMessage = "";
+
+		bool success = await Controller.SendMessage(newMessage);
+		if (success)
+		{
+			chatMessages.Add(newMessage);
+			currentMessage = ""; 
+
+			//creating a bot reply 
+			var botReply = new ChatmessagePlaceHolder
+				{
+					Sendername = "NovaBot",
+					Text = "" + newMessage.Text
+				};
+
+			//Adding the reply to the chat window
+			chatMessages.Add(botReply);
+			StateHasChanged(); //Update the UI to reflect the new messages 
+		}
+	}
+	//Temporarly placeholder which will be used to hold chat messages
+	public class ChatmessagePlaceHolder
+	{
+		public string Sendername { get; set; } = string.Empty;
+		public string Text { get; set; } = string.Empty; 
+	}
+
+	
+	private async Task LoadChatMessages()
+	{
+		//This method will be used to load the chat messages from the server or database
+		await Task.Delay(1000); // Simulate loading delay
+		chatMessages = new List<ChatmessagePlaceHolder>
+		{
+			new ChatmessagePlaceHolder { Sendername = "NovaBot", Text = "Hello, how are you?" },
+			new ChatmessagePlaceHolder { Sendername = "Connor", Text = "I'm good, thanks! How about you?" }
+		};
+
+	}
+}
+
