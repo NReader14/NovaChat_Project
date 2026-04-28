@@ -6,12 +6,20 @@ namespace NovaChat.Controllers.ResetPassword
 {
     public class SubmitResetEmailController: ISubmitResetEmail
     {
-        public string Email { get; set; }
+       
 
         public bool IsOpen { get; private set; }
+        private string _email;
+        public string Email { get => _email; set => _email = value; }
+
+       
 
         public event Action? OnStateChanged;
-
+       public SubmitResetEmailController()
+        {
+            IsOpen = false;
+            _email = string.Empty;
+        }
         public void OpenDialog()
         {
             IsOpen = true;
@@ -25,9 +33,9 @@ namespace NovaChat.Controllers.ResetPassword
 
         public void SubmitResetEmail()
         {
-            Email = Email.Trim();
+            
             SubmitReset submitReset = new SubmitReset();
-            submitReset.Submit(Email);
+            submitReset.Submit(_email);
         }
     }
 }
