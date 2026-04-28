@@ -1,3 +1,4 @@
+using NovaChat;
 using NovaChat.Controllers;
 using NovaChat.Controllers.Account;
 using NovaChat.Controllers.Fonts;

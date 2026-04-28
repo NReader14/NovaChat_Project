@@ -6,8 +6,13 @@
         private readonly IAuthService _authService;
         private readonly IAtChecker _atChecker;
         private readonly IDotChecker _dotChecker;
-        
-        
+
+        public RegistrationController(IAuthService authService)
+        {
+            _authService = authService;
+        }
+
+
         //constructor injection to inject the dependency of the authentication service into the registration controller.
         public RegistrationController(IAuthService authService, IAtChecker atChecker, IDotChecker dotChecker)
         {
@@ -23,5 +28,9 @@
             return isSuccess; 
         }
 
+        public async Task<bool> Register(string email, string password)
+        {
+            throw new NotImplementedException();
+        }
     }
 }

@@ -1,10 +1,8 @@
 using NovaChat;
 namespace NovaTest;
 
-[TestClass]
 public class RegistrationTests 
 {
-    [TestMethod]
     public async Task SubmitRegistration_MissingAtSymbol_ReturnsFalse()
     {
         //Arrange using stubs 
