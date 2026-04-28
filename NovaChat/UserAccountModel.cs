@@ -9,7 +9,8 @@
         public string UserName { get; set; } = string.Empty;
         public string Email { get; set; } = string.Empty;
         public string Bio { get; set; } = string.Empty; 
-        
+        public string JobTitle {  get; set; } = string.Empty; //includes student, developer, lecturer, builder,etc
+
         //tracking status of user 
         public bool IsOnline { get; set; } = false;
 
