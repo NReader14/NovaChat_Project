@@ -1,10 +1,13 @@
 using NovaChat.Controllers;
 using NovaChat.Controllers.Account;
 using NovaChat.Controllers.Interfaces;
+using NovaChat.Controllers.Login;
 using NovaChat.Controllers.OfflineStorage;
+using NovaChat.Controllers.Time;
 using NovaChat.Fakes;
 using NovaChat.Model.Account;
 using NovaChat.Model.Interfaces;
+using NovaChat.Model.Time;
 using NovaChat.Views.Components;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -20,6 +23,11 @@ builder.Services.AddScoped<GlobalViewModel, GlobalViewModel>();
 builder.Services.AddScoped<IUserDialogViewModel, FakeUserDialogViewModel>();
 builder.Services.AddScoped<ILanguageSelectDialogViewModel, FakeLanguageSelectDialogViewModel>();
 builder.Services.AddScoped<IInputBoxViewModel, FakeInputBoxViewModel>();
+builder.Services.AddSingleton<IOffsetRetrieverModel, OffsetRetrieverModel>();
+builder.Services.AddSingleton<ITimeStorageModel, TimeStorageModel>();
+builder.Services.AddScoped<ITimeCalculatorModel, TimeCalculatorModel>();
+builder.Services.AddScoped<ITimeController, TimeController>();
+builder.Services.AddScoped<ILoginController, LoginController>();
 
 builder.Services.AddScoped<SaveButtonController>();
 

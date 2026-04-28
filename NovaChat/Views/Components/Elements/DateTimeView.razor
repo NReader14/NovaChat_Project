@@ -1,0 +1,25 @@
+﻿@using MatBlazor
+@using NovaChat.Controllers.Interfaces
+@inject ITimeController TimeController
+
+<MatAppBarTitle>@currentTime.ToString("dd/MM/yyyy HH:mm")</MatAppBarTitle>
+
+@code {
+    private DateTime currentTime = DateTime.Now;
+
+    protected override Task OnInitializedAsync()
+    {
+        _ = StartClock();
+        return Task.CompletedTask;
+    }
+
+    private async Task StartClock()
+    {
+        var timer = new PeriodicTimer(TimeSpan.FromSeconds(1));
+        while (await timer.WaitForNextTickAsync())
+        {
+            currentTime = TimeController.retreiveTime();
+            await InvokeAsync(StateHasChanged);
+        }
+    }
+}
