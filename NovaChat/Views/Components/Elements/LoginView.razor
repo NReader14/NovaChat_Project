@@ -2,6 +2,7 @@
 @using NovaChat.Views.Components.Elements
 @using NovaChat.Controllers.Interfaces
 @inject ILoginController loginController
+@inject NavigationManager NavigationManager
 
 @* toggle login visability *@
 @if (isVisible)
@@ -29,6 +30,8 @@
 
             <div class="d-grid">
                 <NovaButtonView OnClick="HandleLogin">Login</NovaButtonView>
+                <br/>
+                <NovaButtonView OnClick="@(() => NavigationManager.NavigateTo("/register"))">Register</NovaButtonView>
             </div>
 
         </div>

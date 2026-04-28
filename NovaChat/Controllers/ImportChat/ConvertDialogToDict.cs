@@ -7,6 +7,10 @@ public class ConvertDialogToDict : IConverter<DialogModel, Dictionary<string, ob
 {
     public Dictionary<string, object> Convert(DialogModel source)
     {
-        throw new NotImplementedException();
+        return new Dictionary<string, object>()
+        {
+            { "prompt", source.Prompt },
+            { "response", source.Response },
+        };
     }
 }

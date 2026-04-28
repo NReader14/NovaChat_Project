@@ -2,7 +2,8 @@
 @using NovaChat.Controllers.Interfaces
 @using NovaChat.Views.Interfaces
 @implements IView
-@inject IInputBoxViewModel ViewModel
+@inject IInputBoxViewModel InputBoxViewModel
+@inject IChatViewModel ChatViewModel
 
 <style>
     .chat {
@@ -35,12 +36,12 @@
 <div class="chat">
     
     <label for="chat">Enter Prompt:</label>
-    <textarea name="chat" id="chat" rows="5" @bind-value="ViewModel.Text" @bind-value:event="oninput"></textarea>
+    <textarea name="chat" id="chat" rows="5" @bind-value="InputBoxViewModel.Text" @bind-value:event="oninput"></textarea>
 
-    @if (ViewModel.Text.Length > 0)
+    @if (InputBoxViewModel.Text.Length > 0)
     {
         <div>
-            <MatIconButton Icon="check" OnClick="@(() => ViewModel.Submit())"></MatIconButton>
+            <MatIconButton Icon="check" OnClick="@(() => ChatViewModel.SendPrompt(InputBoxViewModel.Text))"></MatIconButton>
         </div>
     }
 
@@ -49,12 +50,12 @@
 @code {
     protected override void OnInitialized()
     {
-        ViewModel.OnStateChanged += StateHasChanged;
+        InputBoxViewModel.OnStateChanged += StateHasChanged;
     }
 
     public void Dispose()
     {
-        ViewModel.OnStateChanged -= StateHasChanged;
+        InputBoxViewModel.OnStateChanged -= StateHasChanged;
     }
 
 }
