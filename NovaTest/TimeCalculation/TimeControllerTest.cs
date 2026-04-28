@@ -1,5 +1,7 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using Moq;
 using NovaChat.Controllers.Time;
+using NovaChat.Model.Interfaces;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -12,7 +14,10 @@ namespace NovaTest.TimeCalculation
         [Fact]
         public void TimeController_RetrieveTime_ReturnedDateTime()
         {
-            var timeController = new TimeController();
+            var mockCalculator = new Mock<ITimeCalculatorModel>();
+            mockCalculator.Setup(x => x.CalculateTime()).Returns(DateTime.Now);
+
+            var timeController = new TimeController(mockCalculator.Object);
             DateTime result = timeController.retreiveTime();
             Assert.IsType<DateTime>(result);
         }
@@ -20,7 +25,9 @@ namespace NovaTest.TimeCalculation
         [Fact]
         public void TimeController_ChangeOffset_DoesNotThrowException()
         {
-            var timeController = new TimeController();
+            var mockCalculator = new Mock<ITimeCalculatorModel>();
+
+            var timeController = new TimeController(mockCalculator.Object);
             var exception = Record.Exception(() => timeController.changeOffset("GMT Standard Time"));
             Assert.Null(exception);
         }
