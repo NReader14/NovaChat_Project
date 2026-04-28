@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Components.Forms;
 using NovaChat.Controllers.Interfaces;
 using NovaChat.Model.Dialog;
 using NovaChat.Model.Interfaces;
@@ -13,10 +14,9 @@ public class ImportButtonViewModel : IImportViewModel
         _repository = repository;
     }
 
-    public async Task ImportChat()
+    public event Action? OnStateChanged;
+    public Task ImportChat(IBrowserFile file)
     {
         throw new NotImplementedException();
     }
-
-    public event Action? OnStateChanged;
 }

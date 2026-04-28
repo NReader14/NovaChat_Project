@@ -41,6 +41,12 @@ public class ChatListViewModel : IChatListViewModel
         OnStateChanged?.Invoke();
     }
 
+    public async Task NewChat(string chatName)
+    {
+        _chats.Add(new ChatModel([], chatName));
+        OnStateChanged?.Invoke();
+    }
+
     public async Task LoadList()
     {
         List<ChatModel> i = await _reader.ReadAll();

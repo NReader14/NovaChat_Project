@@ -7,7 +7,7 @@
 @inject IChatViewModel ChatViewModel
 
 <MatNavMenu>
-    <MatNavItem Title="New Chat">New Chat</MatNavItem>
+    <MatNavItem Title="New Chat" OnClick="@(() => ListViewModel.NewChat(DateTime.Now.ToShortDateString() + " " + DateTime.Now.ToLongTimeString()))">New Chat</MatNavItem>
     <div style="margin-left: 16px">
         <ImportButtonView OnChange="@(args => ListViewModel.ImportChat(args.File))"></ImportButtonView>
         <MatDivider></MatDivider>

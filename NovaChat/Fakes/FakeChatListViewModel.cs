@@ -22,6 +22,13 @@ public class FakeChatListViewModel : IChatListViewModel
         OnStateChanged?.Invoke();
     }
 
+    public async Task NewChat(string chatName)
+    {
+        Console.WriteLine($"NewChat: {chatName}");
+        Chats.Add(new ChatModel([], chatName));
+        OnStateChanged?.Invoke();
+    }
+
     public async Task LoadList()
     {
         

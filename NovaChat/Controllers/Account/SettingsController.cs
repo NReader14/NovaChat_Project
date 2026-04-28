@@ -13,11 +13,13 @@ namespace NovaChat.Controllers.Account
         public void CloseSettings()
         {
             IsOpen = false;
+            OnStateChanged?.Invoke();
         }
 
         public void OpenDialog()
         {
             IsOpen = true;
+            OnStateChanged?.Invoke();
         }
     }
 }

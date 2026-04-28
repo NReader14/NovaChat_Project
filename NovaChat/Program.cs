@@ -1,3 +1,4 @@
+using NovaChat;
 using NovaChat.Controllers;
 using NovaChat.Controllers.Chat;
 using NovaChat.Controllers.ImportChat;
@@ -49,6 +50,7 @@ builder.Services.AddScoped<IInsertService<ChatModel>, FakeChatRepository>();
 builder.Services.AddScoped<IReadAllService<ChatModel>, FakeChatRepository>();
 builder.Services.AddScoped<IConverter<string, ChatModel>, ConvertExportToChat>();
 builder.Services.AddScoped<IChatListViewModel, ChatListViewModel>();
+builder.Services.AddScoped<IAIService, FakeAiService>();
 builder.Services.AddScoped<IChatViewModel, ChatViewModel>();
 
 builder.Services.AddSingleton<IOffsetRetrieverModel, OffsetRetrieverModel>();

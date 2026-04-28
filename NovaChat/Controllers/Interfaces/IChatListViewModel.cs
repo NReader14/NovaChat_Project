@@ -7,5 +7,6 @@ public interface IChatListViewModel : IViewModel
 {
     public List<ChatModel> Chats { get; }
     public Task ImportChat(IBrowserFile file);
+    public Task NewChat(string chatName);
     public Task LoadList();
 }
