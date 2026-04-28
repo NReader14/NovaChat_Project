@@ -5,17 +5,10 @@ namespace NovaChat.Controllers.Fonts
 {
     public class FontRadioButtonController
     {
-        private IRadioButton<FontEnum> _view;
-       private SaveStateEnum _state;
-       private FontRadioButtonController(IRadioButton<FontEnum> radioButton, SaveStateEnum state)
+        public void SelectFont(FontEnum font)
         {
-            _view = radioButton;
-            _state = state;
+            //Save to config and repository
         }
-        private SaveStateEnum SaveButton(SaveStateEnum state)
-        {
-            // TODO Implement
-            throw new NotImplementedException();
-        }
+
     }
 }

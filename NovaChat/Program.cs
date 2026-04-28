@@ -1,8 +1,10 @@
 using NovaChat.Controllers;
 using NovaChat.Controllers.Account;
+using NovaChat.Controllers.Fonts;
 using NovaChat.Controllers.Interfaces;
 using NovaChat.Controllers.Login;
 using NovaChat.Controllers.OfflineStorage;
+using NovaChat.Controllers.ResetPassword;
 using NovaChat.Controllers.Time;
 using NovaChat.Fakes;
 using NovaChat.Model.Account;
@@ -30,8 +32,12 @@ builder.Services.AddScoped<ITimeController, TimeController>();
 builder.Services.AddScoped<ILoginController, LoginController>();
 
 builder.Services.AddScoped<SaveButtonController>();
-
-
+builder.Services.AddScoped<SettingsController, SettingsController>();
+builder.Services.AddScoped<ChangePasswordController>();
+builder.Services.AddScoped<ResetButtonController>();
+builder.Services.AddScoped<SubmitResetEmailController>();
+builder.Services.AddScoped<ISettingsViewModel, SettingsController>();
+builder.Services.AddScoped<IFontViewModel, ChangeFontController>();
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.

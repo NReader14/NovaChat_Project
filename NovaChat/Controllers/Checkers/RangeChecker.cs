@@ -2,11 +2,15 @@
 
 namespace NovaChat.Controllers.Checkers
 {
-    public class RangeChecker : IChecker<float>
+    public class RangeChecker : IChecker<int>
     {
-        public bool Check(float val)
+        public bool Check(int val)
         {
-            throw new NotImplementedException();
+            if (val >= 50 && val <= 100)
+            {
+                return true;
+            }
+            return false;
         }
     }
 }
