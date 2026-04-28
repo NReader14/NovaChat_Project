@@ -35,7 +35,7 @@ namespace NovaChat.Controllers.ResetPassword
         {
             
             SubmitReset submitReset = new SubmitReset();
-            submitReset.Submit(_email);
+            submitReset.Submit(Email);
         }
     }
 }

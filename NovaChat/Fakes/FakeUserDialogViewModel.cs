@@ -13,6 +13,8 @@ public class FakeUserDialogViewModel : IUserDialogViewModel
     public void SubmitDetails()
     {
         Console.WriteLine("Details submitted");
+        IsOpen = false;
+        OnStateChanged?.Invoke();
     }
 
     public void OpenDialog()

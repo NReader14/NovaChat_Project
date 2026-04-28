@@ -7,7 +7,7 @@ namespace NovaChat.Controllers.Account;
 
 public class UserDialogViewModel : IUserDialogViewModel
 {
-    private IUpdateService<UserModel> _repository;
+    private IUpdateService<UserModel> _updateService;
     private UserModel _model;
 
     public event Action? OnStateChanged;
@@ -20,20 +20,22 @@ public class UserDialogViewModel : IUserDialogViewModel
     
     public bool IsOpen { get; private set; }
 
-    public UserDialogViewModel(IUpdateService<UserModel> repository)
-    {
-        _repository = repository;
-        _model = new UserModel(
-            name: "",
-            email: "",
-            address: "",
-            dob: DateTime.Now.Subtract(TimeSpan.FromDays(366 * 18))
-        );
-    }
+    // public UserDialogViewModel(IUpdateService<UserModel> updateService, IReadService<string, UserModel> readService)
+    // {
+    //     _readService = readService;
+    //     _updateService = updateService;
+    //     
+    //     _model = new UserModel(
+    //         name: "",
+    //         email: "",
+    //         address: "",
+    //         dob: DateTime.Now.Subtract(TimeSpan.FromDays(366 * 18))
+    //     );
+    // }
     
-    public UserDialogViewModel(IUpdateService<UserModel> repository, UserModel user)
+    public UserDialogViewModel(IUpdateService<UserModel> updateService, UserModel user)
     {
-        _repository = repository;
+        _updateService = updateService;
         _model = user;
     }
 
@@ -60,6 +62,7 @@ public class UserDialogViewModel : IUserDialogViewModel
     
     public void SubmitDetails()
     {
-        throw new NotImplementedException();
+        IsOpen = false;
+        OnStateChanged?.Invoke();
     }
 }
