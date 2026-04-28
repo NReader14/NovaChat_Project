@@ -12,11 +12,25 @@ using NovaChat.Model.Interfaces;
 using NovaChat.Model.Time;
 using NovaChat.Views.Components;
 
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddRazorComponents()
     .AddInteractiveServerComponents();
+builder.Services.AddScoped<IAuthService, StubAuthService>();
+builder.Services.AddScoped<IAtChecker, StubAtChecker>();
+builder.Services.AddScoped<IDotChecker, StubDotChecker>();
+builder.Services.AddScoped<RegistrationForm>(); 
+
+//Register controller for Blazer to know how to build it. 
+//Dependency Injection for the registration controller and the stub authentication service 
+//Telling blazor to use the stub authentication service whenever it needs an instance of the IAuthService interface. 
+builder.Services.AddScoped<RegistrationController>();
+// adding services to the container
+builder.Services.AddRazorPages();
+builder.Services.AddServerSideBlazor();
+builder.Services.AddScoped<ChatController>();
 
 // Program.cs
 builder.Services.AddScoped<IConverter<UserModel, Dictionary<string, object>>, FakeConvertUserModelToDict>();
@@ -40,6 +54,7 @@ builder.Services.AddScoped<ISettingsViewModel, SettingsController>();
 builder.Services.AddScoped<IFontViewModel, ChangeFontController>();
 var app = builder.Build();
 
+
 // Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())
 {
@@ -57,3 +72,8 @@ app.MapRazorComponents<App>()
     .AddInteractiveServerRenderMode();
 
 app.Run();
+
+
+
+
+
