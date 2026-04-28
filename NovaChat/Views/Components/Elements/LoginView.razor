@@ -29,6 +29,7 @@
             </div>
 
             <div class="d-grid">
+                @* Triggers Login *@
                 <NovaButtonView OnClick="HandleLogin">Login</NovaButtonView>
                 <br/>
                 <NovaButtonView OnClick="@(() => NavigationManager.NavigateTo("/register"))">Register</NovaButtonView>
@@ -46,10 +47,12 @@
     private string password = string.Empty;
     private bool showError = false;
 
+    // Login Logic
     private void HandleLogin(MouseEventArgs e)
     {
         try
         {
+            // triggers login
             loginController.Login(email, password);
             isVisible = false;
         }

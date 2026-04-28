@@ -7,6 +7,10 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <Compile Remove="Model\Retriever\JSONRetriever.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
     <Content Remove="Views\Components\Elements\TimeCaclulatorView.razor" />
   </ItemGroup>
 

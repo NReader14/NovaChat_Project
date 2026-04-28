@@ -8,15 +8,22 @@ namespace NovaChat.Model.FakeAIProccessing
 
         public NounCheckerModel()
         {
-            var noun_json = File.ReadAllText("noun_list.json");
-            _nouns = JsonSerializer.Deserialize<List<string>>(noun_json)!;
+            _nouns = JSONRetriever.Load<List<string>>("jsons/noun_list.json");
         }
 
         public string? DetectKeyWord(string message)
         {
-            var lower_message = message.ToLower();
+            try
+            {
+                var lower_message = message.ToLower();
 
-            return _nouns.FirstOrDefault(word => lower_message.Contains(word));
+                return _nouns.FirstOrDefault(word => lower_message.Contains(word));
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"DetectKeyWord failed: {ex.Message}");
+                return null;
+            }
         }
     }
 }
