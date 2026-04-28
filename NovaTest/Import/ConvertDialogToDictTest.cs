@@ -12,10 +12,13 @@ public class ConvertDialogToDictTest
     {
         // Arrange
         IConverter<DialogModel, Dictionary<string, object>> converter = new ConvertDialogToDict();
+        DialogModel dialog = new DialogModel("Hello", "World");
         
         // Act
-        converter.Convert(It.IsAny<DialogModel>());
+        Dictionary<string, object> result = converter.Convert(dialog);
 
         // Assert
+        Assert.Contains("prompt", result.Keys);
+        Assert.Contains("response", result.Keys);
     }
 }

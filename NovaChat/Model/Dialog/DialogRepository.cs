@@ -4,19 +4,25 @@ using NovaChat.Model.Interfaces;
 
 namespace NovaChat.Model.Dialog;
 
-public class DialogRepository : IInsertService<DialogModel>
+public class DialogRepository : IInsertService<DialogModel>, IReadService<string, DialogModel>
 {
     private IConverter<DialogModel, Dictionary<string, object>> _converter;
 
-    private IInsertService<DialogModel> _service;
+    private IInsertService<Dictionary<string, object>> _service;
 
-    public DialogRepository(IConverter<DialogModel, Dictionary<string, object>> converter, IInsertService<DialogModel> service)
+    public DialogRepository(IConverter<DialogModel, Dictionary<string, object>> converter, IInsertService<Dictionary<string, object>> service)
     {
         _converter = converter;
         _service = service;
     }
 
     public async Task Insert(DialogModel input)
+    {
+        Dictionary<string, object> dictData = _converter.Convert(input);
+        await _service.Insert(dictData);
+    }
+
+    public Task<DialogModel> Read(string input)
     {
         throw new NotImplementedException();
     }

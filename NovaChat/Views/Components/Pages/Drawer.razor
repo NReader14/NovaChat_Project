@@ -1,31 +1,43 @@
 @using MatBlazor
 @using NovaChat.Controllers.Interfaces
+@using NovaChat.Model.Chat
+@using NovaChat.Views.ImportChat
 @implements NovaChat.Views.Interfaces.IView
-@inject IChatListViewModel ViewModel
+@inject IChatListViewModel ListViewModel
+@inject IChatViewModel ChatViewModel
 
 <MatNavMenu>
     <MatNavItem Title="New Chat">New Chat</MatNavItem>
-    <MatNavItem Title="Import Chat" OnClick="@(() => ViewModel.ImportChat())">Import Chat</MatNavItem>
-    <MatDivider></MatDivider>
-    <div style="margin-left: 16px">Recent Chats</div>
-    <MatVirtualScroll style="height: 500px;" ItemType="string" ItemHeight="50" Items="@ViewModel.Chats" Context="item">
-        <ItemTemplate>
-            @item
-        </ItemTemplate>
-
-    </MatVirtualScroll>
+    <div style="margin-left: 16px">
+        <ImportButtonView OnChange="@(args => ListViewModel.ImportChat(args.File))"></ImportButtonView>
+        <MatDivider></MatDivider>
+        Recent Chats
+    </div>
+    
+    <div id="chat-list">
+        @foreach (ChatModel chat in ListViewModel.Chats)
+        {
+            <MatNavItem Title="@chat.Name" OnClick="@(() => ChatViewModel.LoadDialogs(chat))">@chat.Name</MatNavItem>
+        }
+    </div>
+    @* <MatVirtualScroll style="height: 500px;" ItemType="string" ItemHeight="50" Items="@ListViewModel.Chats" Context="item"> *@
+    @*     <ItemTemplate> *@
+    @*         <MatNavItem>@item</MatNavItem> *@
+    @*     </ItemTemplate> *@
+    @* *@
+    @* </MatVirtualScroll> *@
     
 </MatNavMenu>
 
 @code {
     protected override void OnInitialized()
     {
-        ViewModel.OnStateChanged += StateHasChanged;
+        ListViewModel.OnStateChanged += StateHasChanged;
     }
 
     public void Dispose()
     {
-        ViewModel.OnStateChanged -= StateHasChanged;
+        ListViewModel.OnStateChanged -= StateHasChanged;
     }
 
 }

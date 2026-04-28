@@ -1,7 +1,12 @@
 ﻿@page "/"
+@using NovaChat.Controllers.Interfaces
 @using NovaChat.Controllers.OfflineStorage
 @using NovaChat.Views.Components.Elements
+@implements NovaChat.Views.Interfaces.IView
+
+
 @inject SaveButtonController SaveController
+@inject IChatViewModel ChatViewModel
 
 <style>
     #content {
@@ -37,8 +42,25 @@
         <NovaButtonView>Settings</NovaButtonView>
     </div>
     <div id="chat-section">
-        
+        @foreach (var dialog in ChatViewModel.Dialogs)
+        {
+            <PromptBoxView Input="@dialog.Prompt"></PromptBoxView>
+            <br/>
+            <ResponseBoxView Input="@dialog.Response"></ResponseBoxView>
+            <br/>
+        }
     </div>
     <InputBoxView ></InputBoxView>
 </div>
 
+@code {
+    protected override void OnInitialized()
+    {
+        ChatViewModel.OnStateChanged += StateHasChanged;
+    }
+
+    public void Dispose()
+    {
+        ChatViewModel.OnStateChanged -= StateHasChanged;
+    }
+}
