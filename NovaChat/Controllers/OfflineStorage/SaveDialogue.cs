@@ -1,4 +1,5 @@
-﻿using Newtonsoft.Json.Linq;
+﻿// Author Zoe Gough 
+using Newtonsoft.Json.Linq;
 using NovaChat.Fakes;
 using NovaChat.Model.Dialog;
 using NovaChat.Model.Interfaces;

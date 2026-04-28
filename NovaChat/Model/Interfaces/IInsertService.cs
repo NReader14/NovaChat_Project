@@ -1,4 +1,5 @@
-﻿namespace NovaChat.Model.Interfaces
+﻿// Author Zoe Gough 
+namespace NovaChat.Model.Interfaces
 {
     public interface IInsertService<T>
     {

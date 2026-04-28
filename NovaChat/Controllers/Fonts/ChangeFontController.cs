@@ -1,4 +1,5 @@
-﻿using NovaChat.Controllers.Interfaces;
+﻿// Author Zoe Gough  OpenAI (2026) ChatGPT response to query about Blazor global font setting using MVVM. 28 April. Available at: https://chat.openai.com/ (Accessed: 28 April 2026).
+using NovaChat.Controllers.Interfaces;
 using NovaChat.Model;
 using NovaChat.Model.Enums;
 using NovaChat.Model.Repository;

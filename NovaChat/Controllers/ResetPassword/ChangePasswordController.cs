@@ -1,4 +1,5 @@
-﻿using NovaChat.Views.Components.Elements.Interfaces;
+﻿// Author Zoe Gough 
+using NovaChat.Views.Components.Elements.Interfaces;
 
 namespace NovaChat.Controllers.ResetPassword
 {
