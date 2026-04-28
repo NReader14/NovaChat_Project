@@ -4,5 +4,6 @@
     {
         public DateTime retreiveTime();
         public void changeOffset(string OffsetType);
+        public List<TimeZoneInfo> GetTimezones();
     }
 }

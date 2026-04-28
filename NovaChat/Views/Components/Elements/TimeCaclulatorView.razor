@@ -1,0 +1,48 @@
+﻿@using MatBlazor
+@using NovaChat.Controllers.Interfaces
+@inject ITimeController TimeController
+
+@if (isVisible)
+{
+    <div class="position-fixed top-0 start-0 w-100 h-100 d-flex justify-content-center align-items-center"
+         style="background-color: rgba(0,0,0,0.3); z-index: 9999;">
+        <div class="p-4 shadow-lg" style="width: 500px; background-color: white; border-radius: 24px;">
+
+            <h4 class="fw-bold mb-4">Select Timezone</h4>
+
+            <div style="max-height: 300px; overflow-y: auto;">
+                @foreach (var timezone in timezones)
+                {
+                    <div class="d-block w-100 mb-1">
+                        <NovaButtonView OnClick="@(() => SelectTimeZone(timezone.Id))">
+                            @timezone.DisplayName
+                        </NovaButtonView>
+                    </div>
+                }
+            </div>
+
+        </div>
+    </div>
+}
+
+@code {
+    [Parameter]
+    public bool isVisible { get; set; } = true;
+
+    [Parameter]
+    public EventCallback OnClose { get; set; }
+
+    private List<TimeZoneInfo> timezones = new List<TimeZoneInfo>();
+
+    protected override void OnInitialized()
+    {
+        timezones = TimeController.GetTimezones();
+    }
+
+    private async void SelectTimeZone(string id)
+    {
+        TimeController.changeOffset(id);
+        isVisible = false;
+        await OnClose.InvokeAsync();
+    }
+}

@@ -2,10 +2,17 @@
 @using NovaChat.Controllers.Interfaces
 @inject ITimeController TimeController
 
-<MatAppBarTitle>@currentTime.ToString("dd/MM/yyyy HH:mm")</MatAppBarTitle>
+<MatAppBarTitle>
+    <NovaButtonView OnClick="@(() => showSelector = !showSelector)">
+        @currentTime.ToString("dd/MM/yyyy HH:mm")
+    </NovaButtonView>
+</MatAppBarTitle>
+
+<TimeCaclulatorView_ isVisible="@showSelector" OnClose="@(() => showSelector = false)" />
 
 @code {
     private DateTime currentTime = DateTime.Now;
+    private bool showSelector = false;
 
     protected override Task OnInitializedAsync()
     {
