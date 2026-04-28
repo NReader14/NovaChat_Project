@@ -36,6 +36,10 @@ builder.Services.AddScoped<IFakeAIProcessingModel, NounCheckerModel>();
 builder.Services.AddScoped<IFakeAIProcessingModel, PresetCheckerModel>();
 builder.Services.AddScoped<IFakeAIMessageProcessorModel, FakeAICalculationModel>();
 builder.Services.AddScoped<IFakeAIRetrieverModel, FakeAIMessageRetrieverModel>();
+builder.Services.AddScoped<InputFilterModel>();
+builder.Services.AddScoped<MoodIdentifierModel>();
+builder.Services.AddScoped<NounCheckerModel>();
+builder.Services.AddScoped<PresetCheckerModel>();
 
 
 

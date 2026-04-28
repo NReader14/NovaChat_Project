@@ -1,12 +1,14 @@
-﻿using FirebaseAdmin.Messaging;
+﻿using NovaChat.Model.FakeAIProccessing;
 using NovaChat.Model.Interfaces;
-using NovaChat.Model.Time;
 
 namespace NovaChat.Model.FakeAIProccessing
 {
-   public class FakeAIProccessingModel : IFakeAIProcessingModel
+    public class FakeAIProccessingModel : IFakeAIProcessingModel
     {
-        private readonly IFakeAIProcessingModel _inputFilterModel, _moodIdentifierModel, _nounCheckerModel, _presetCheckerModel;
+        private readonly InputFilterModel _inputFilterModel;
+        private readonly MoodIdentifierModel _moodIdentifierModel;
+        private readonly NounCheckerModel _nounCheckerModel;
+        private readonly PresetCheckerModel _presetCheckerModel;
         private readonly IFakeAIMessageProcessorModel _fakeAICalculationModel;
         private readonly IFakeAIRetrieverModel _fakeAIRetrieverModel;
         private string newMessage;
@@ -15,8 +17,7 @@ namespace NovaChat.Model.FakeAIProccessing
         private string processedMessage;
         int min; int max;
 
-
-        public FakeAIProccessingModel(IFakeAIProcessingModel inputFilterModel, IFakeAIProcessingModel moodIdentifierModel, IFakeAIProcessingModel nounCheckerModel, IFakeAIProcessingModel presetCheckerModel, IFakeAIMessageProcessorModel fakeAICalculation, IFakeAIRetrieverModel fakeAIRetrieverModel)
+        public FakeAIProccessingModel(InputFilterModel inputFilterModel, MoodIdentifierModel moodIdentifierModel, NounCheckerModel nounCheckerModel, PresetCheckerModel presetCheckerModel, IFakeAIMessageProcessorModel fakeAICalculation, IFakeAIRetrieverModel fakeAIRetrieverModel)
         {
             _inputFilterModel = inputFilterModel;
             _moodIdentifierModel = moodIdentifierModel;
@@ -25,6 +26,7 @@ namespace NovaChat.Model.FakeAIProccessing
             _fakeAICalculationModel = fakeAICalculation;
             _fakeAIRetrieverModel = fakeAIRetrieverModel;
         }
+
         public string? DetectKeyWord(string message)
         {
             newMessage = _inputFilterModel.DetectKeyWord(message);
@@ -60,11 +62,12 @@ namespace NovaChat.Model.FakeAIProccessing
             }
 
             newMessage = _nounCheckerModel.DetectKeyWord(message);
-            if(newMessage != null) 
+            if (newMessage != null)
             {
                 includesNoun = true;
             }
-            else{
+            else
+            {
                 includesNoun = false;
             }
 
@@ -77,8 +80,7 @@ namespace NovaChat.Model.FakeAIProccessing
             if (includesNoun)
                 processedMessage = processedMessage.Replace("{noun}", newMessage);
 
-            return processedMessage; 
+            return processedMessage;
         }
     }
 }
-
