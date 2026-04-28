@@ -22,7 +22,7 @@
     <FontSizeView>
 
     </FontSizeView>
-<NovaButtonView OnClick="@(() => ViewModel.FontChange(ViewModel.SelectedFont, 12))">Submit</NovaButtonView>
+<NovaButtonView OnClick="@(() => ViewModel.FontChange(ViewModel.SelectedFont, ViewModel.SelectedFontSize))">Submit</NovaButtonView>
 </DialogBoxView>
 @code {
     protected override void OnInitialized()

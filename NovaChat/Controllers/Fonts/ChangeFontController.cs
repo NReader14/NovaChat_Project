@@ -28,6 +28,7 @@ namespace NovaChat.Controllers.Fonts
         {
             if (OnAppearanceChanged != null)
             {
+
                 await OnAppearanceChanged.Invoke();
             }
 
