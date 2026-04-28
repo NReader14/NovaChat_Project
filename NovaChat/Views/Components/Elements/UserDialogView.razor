@@ -1,0 +1,38 @@
+﻿@using NovaChat.Controllers.Interfaces
+@using NovaChat.Views.Interfaces
+@inject IUserDialogViewModel ViewModel
+@implements IView
+
+<style>
+    .userdialog-content {
+        display: flex;
+        flex-direction: column;
+    }
+    
+    .userdialog-content label {
+        margin: 10px 0;
+    }
+</style>
+
+<DialogBoxView Title="Personal Details" IsOpen="@ViewModel.IsOpen">
+    <div class="userdialog-content">
+        <NovaInputView Label="Name" Text="@ViewModel.Model.Name"></NovaInputView>
+        <NovaDateInputView Label="Date Of Birth" 
+                       Value="@ViewModel.Model.Dob"></NovaDateInputView>
+        <NovaInputView Label="Address" Text="@ViewModel.Model.Address"></NovaInputView>
+        <NovaButtonView OnClick="@(() => ViewModel.SubmitDetails())">Submit</NovaButtonView>
+    </div>
+</DialogBoxView>
+
+@code
+{
+    protected override void OnInitialized()
+    {
+        ViewModel.OnStateChanged += StateHasChanged;
+    }
+
+    public void Dispose()
+    {
+        ViewModel.OnStateChanged -= StateHasChanged;
+    }
+}

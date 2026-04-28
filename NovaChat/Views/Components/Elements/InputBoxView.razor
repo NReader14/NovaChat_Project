@@ -1,0 +1,60 @@
+@using MatBlazor
+@using NovaChat.Controllers.Interfaces
+@using NovaChat.Views.Interfaces
+@implements IView
+@inject IInputBoxViewModel ViewModel
+
+<style>
+    .chat {
+        border: 1px solid rgba(0, 0, 0, .38);
+        border-radius: 4px;
+        display: flex;
+        flex-direction: column;
+    }
+    
+    .chat div,textarea,label{
+        background-color: #DADADA;
+    }
+    
+    .chat label,textarea {
+        padding-left: 8px;
+    }
+    
+    .chat div:last-child {
+        display: flex;
+        justify-content: flex-end;
+    }
+    
+    .chat textarea {
+        width: 100%;
+        border: unset;
+        outline: none;
+    }
+</style>
+
+<div class="chat">
+    
+    <label for="chat">Enter Prompt:</label>
+    <textarea name="chat" id="chat" rows="5" @bind-value="ViewModel.Text" @bind-value:event="oninput"></textarea>
+
+    @if (ViewModel.Text.Length > 0)
+    {
+        <div>
+            <MatIconButton Icon="check" OnClick="@(() => ViewModel.Submit())"></MatIconButton>
+        </div>
+    }
+
+</div>
+
+@code {
+    protected override void OnInitialized()
+    {
+        ViewModel.OnStateChanged += StateHasChanged;
+    }
+
+    public void Dispose()
+    {
+        ViewModel.OnStateChanged -= StateHasChanged;
+    }
+
+}

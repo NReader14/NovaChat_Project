@@ -1,0 +1,12 @@
+@using MatBlazor
+
+<MatDatePicker @bind-Value="@Value" Label="@Label" Outlined="true"></MatDatePicker>
+
+@code {
+    [Parameter]
+    public DateTime Value { get; set; }
+    
+    [Parameter]
+    public required string Label { get; set; }
+    
+}

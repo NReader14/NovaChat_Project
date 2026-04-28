@@ -1,0 +1,19 @@
+@using MatBlazor
+
+<MatDialog @bind-IsOpen="@IsOpen">
+    <MatDialogTitle>@Title</MatDialogTitle>
+    <MatDialogContent>
+        @ChildContent
+    </MatDialogContent>
+</MatDialog>
+
+@code {
+    [Parameter]
+    public required string Title { get; set; }
+    
+    [Parameter]
+    public required RenderFragment ChildContent { get; set; }
+
+    [Parameter]
+    public bool IsOpen { get; set; }
+}

@@ -1,0 +1,13 @@
+@using MatBlazor
+@implements NovaChat.Views.Components.Elements.Interfaces.IButton
+@rendermode InteractiveServer
+
+<MatButton OnClick="@OnClick" Raised="true">@ChildContent</MatButton>
+
+@code {
+    [Parameter]
+    public required RenderFragment ChildContent { get; set; }
+    
+    [Parameter]
+    public EventCallback<MouseEventArgs> OnClick { get; set; }
+}

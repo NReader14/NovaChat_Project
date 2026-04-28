@@ -1,12 +1,49 @@
+
+using NovaChat.Controllers;
+using NovaChat.Controllers.Account;
+using NovaChat.Controllers.Interfaces;
+using NovaChat.Controllers.OfflineStorage;
+using NovaChat.Fakes;
+using NovaChat.Model.Account;
+using NovaChat.Model.Interfaces;
+using NovaChat.Views.Components;
+
+using NovaChat;
 using NovaChat.Components;
+
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddRazorComponents()
     .AddInteractiveServerComponents();
+builder.Services.AddScoped<IAuthService, StubAuthService>();
+builder.Services.AddScoped<IAtChecker, StubAtChecker>();
+builder.Services.AddScoped<IDotChecker, StubDotChecker>();
+builder.Services.AddScoped<RegistrationForm>(); 
+
+//Register controller for Blazer to know how to build it. 
+//Dependency Injection for the registration controller and the stub authentication service 
+//Telling blazor to use the stub authentication service whenever it needs an instance of the IAuthService interface. 
+builder.Services.AddScoped<RegistrationController>();
+// adding services to the container
+builder.Services.AddRazorPages();
+builder.Services.AddServerSideBlazor();
+builder.Services.AddScoped<ChatController>();
+
+// Program.cs
+builder.Services.AddScoped<IConverter<UserModel, Dictionary<string, object>>, FakeConvertUserModelToDict>();
+builder.Services.AddScoped<IUpdateService<UserModel>, FakeUserRepository>();
+builder.Services.AddScoped<GlobalViewModel, GlobalViewModel>();
+builder.Services.AddScoped<IUserDialogViewModel, FakeUserDialogViewModel>();
+builder.Services.AddScoped<ILanguageSelectDialogViewModel, FakeLanguageSelectDialogViewModel>();
+builder.Services.AddScoped<IInputBoxViewModel, FakeInputBoxViewModel>();
+
+builder.Services.AddScoped<SaveButtonController>();
+
 
 var app = builder.Build();
+
 
 // Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())
@@ -25,3 +62,8 @@ app.MapRazorComponents<App>()
     .AddInteractiveServerRenderMode();
 
 app.Run();
+
+
+
+
+

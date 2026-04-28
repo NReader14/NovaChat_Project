@@ -1,0 +1,13 @@
+﻿@using NovaChat.Model.Enums
+<h3>FontSelectView</h3>
+
+@code {
+    [Parameter]
+    public bool Selected { get; set; }
+
+    [Parameter]
+    public FontEnum Language { get; set; }
+
+    [Parameter]
+    public EventCallback<FontEnum> OnSelect { get; set; }
+}

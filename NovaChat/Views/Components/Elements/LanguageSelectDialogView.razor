@@ -1,0 +1,41 @@
+@using NovaChat.Controllers.Interfaces
+@using NovaChat.Model.Enums
+@using NovaChat.Views.Interfaces
+@inject ILanguageSelectDialogViewModel ViewModel
+@implements IView
+
+<style>
+    .languagedialog-content {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .languagedialog-content .language-select {
+        margin: 5px 0;
+    }
+</style>
+
+<DialogBoxView Title="Pick a Language" IsOpen="@ViewModel.IsOpen">
+    <div class="languagedialog-content">
+        <LanguageSelectView Language="English" Emoji="🇬🇧" OnSelect="@(() => ViewModel.SelectLanguage(LanguageEnum.English))" Selected="@(ViewModel.SelectedLanguage == LanguageEnum.English)"></LanguageSelectView>
+        <LanguageSelectView Language="French" Emoji="🇫🇷" OnSelect="@(() => ViewModel.SelectLanguage(LanguageEnum.French))" Selected="@(ViewModel.SelectedLanguage == LanguageEnum.French)"></LanguageSelectView>
+        <LanguageSelectView Language="German" Emoji="🇩🇪" OnSelect="@(() => ViewModel.SelectLanguage(LanguageEnum.German))" Selected="@(ViewModel.SelectedLanguage == LanguageEnum.German)"></LanguageSelectView>
+        <LanguageSelectView Language="Dutch" Emoji="🇳🇱" OnSelect="@(() => ViewModel.SelectLanguage(LanguageEnum.Dutch))" Selected="@(ViewModel.SelectedLanguage == LanguageEnum.Dutch)"></LanguageSelectView>
+        <LanguageSelectView Language="Japanese" Emoji="🇯🇵" OnSelect="@(() => ViewModel.SelectLanguage(LanguageEnum.Japanese))" Selected="@(ViewModel.SelectedLanguage == LanguageEnum.Japanese)"></LanguageSelectView>
+        <NovaButtonView OnClick="@(() => ViewModel.Translate())">Submit</NovaButtonView>
+    </div>
+</DialogBoxView>
+
+@code {
+    protected override void OnInitialized()
+    {
+        ViewModel.OnStateChanged += StateHasChanged;
+    }
+
+    
+    public void Dispose()
+    {
+        ViewModel.OnStateChanged -= StateHasChanged;
+    }
+
+}
