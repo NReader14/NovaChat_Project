@@ -1,3 +1,5 @@
+// Author: Connor Hay
+
 using NovaChat.Controllers.Interfaces;
 using NovaChat.Model.Chat;
 using NovaChat.Model.Dialog;
@@ -5,6 +7,7 @@ using NovaChat.Model.Interfaces;
 
 namespace NovaChat.Controllers.Chat;
 
+// View Model for the Chat Window
 public class ChatViewModel: IChatViewModel
 {
     private IAIService _aiService;

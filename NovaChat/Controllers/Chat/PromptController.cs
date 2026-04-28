@@ -1,7 +1,10 @@
+// Author: Connor Hay
+
 using NovaChat.Model.Repository;
 using NovaChat.Views.Components.Elements;
 
 namespace NovaChat.Controllers.Chat;
+
 
 public class PromptController
 {

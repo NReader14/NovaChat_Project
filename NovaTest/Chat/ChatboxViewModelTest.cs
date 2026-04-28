@@ -6,7 +6,7 @@ using NovaChat.Views.Components.Elements;
 
 namespace NovaTest.Chat;
 
-public class ChatboxControllerTest
+public class ChatboxViewModelTest
 {
     [Fact]
     public void OpenLanguageDialog()
@@ -15,10 +15,10 @@ public class ChatboxControllerTest
         Mock<ITranslateService<LanguageEnum>> mockTranslateService = new Mock<ITranslateService<LanguageEnum>>();
         Mock<ChatboxView> mockChatboxView = new Mock<ChatboxView>();
         Mock<LanguageSelectDialogView> mockLanguageSelectDialogView = new Mock<LanguageSelectDialogView>();
-        ChatboxController controller = new ChatboxController(It.IsAny<string>(), It.IsAny<string>(), mockTranslateService.Object, ChatboxState.Original, mockChatboxView.Object, mockLanguageSelectDialogView.Object);
+        ChatboxViewModel viewModel = new ChatboxViewModel(It.IsAny<string>(), It.IsAny<string>(), mockTranslateService.Object, ChatboxState.Original, mockChatboxView.Object, mockLanguageSelectDialogView.Object);
 
         // Act
-        controller.OpenLanguageDialog();
+        viewModel.OpenLanguageDialog();
 
         // Assert
         // TODO: Dive further into this
