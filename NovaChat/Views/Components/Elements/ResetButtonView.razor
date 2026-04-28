@@ -2,8 +2,10 @@
     // Author Zoe Gough 
 *@
 @using Controllers.ResetPassword
+@using NovaChat.Controllers.Interfaces
 @using NovaChat.Views.Interfaces
-<NovaButtonView>Reset Password</NovaButtonView>
+@inject ISubmitResetEmail SubmitResetEmailController
+<NovaButtonView onclick="@(() => SubmitResetEmailController.OpenDialog())">Reset Password</NovaButtonView>
 
 
 @code {

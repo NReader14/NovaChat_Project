@@ -5,7 +5,7 @@
 
         public void ResetPassword(string email)
         {
-            Console.WriteLine(email + "Sent reset password link to ");
+            Console.WriteLine("Sent reset password link to " + email);
         }
     }
 }

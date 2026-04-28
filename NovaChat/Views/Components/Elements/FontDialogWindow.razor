@@ -9,7 +9,7 @@
 @inject IFontViewModel ViewModel
 @inject TranslateFont Theme; 
 
-<DialogBoxView Title="Font Settings">
+<DialogBoxView Title="Font Settings" IsOpen="@ViewModel.IsOpen">
 
     <div>
         <FontSelectView Font="Helvetica" OnSelect="@(() => ViewModel.SelectFont(FontEnum.Helvetica))" Selected="@(ViewModel.SelectedFont == FontEnum.Helvetica)"></FontSelectView>
@@ -40,4 +40,5 @@
     private async Task ApplyTheme() =>
         // Push the current MVVM model into CSS variables
         await Theme.ApplyAsync(ViewModel.SelectedFont, ViewModel.SelectedFontSize);
+
 }

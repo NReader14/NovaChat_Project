@@ -10,7 +10,7 @@ namespace NovaChat.Controllers.ResetPassword
         {
             // TODO Implement
             SubmitReset submitReset = new SubmitReset();
-            submitReset.Submit();
+            submitReset.Submit("Hello@Email.com");
         }
     }
 }

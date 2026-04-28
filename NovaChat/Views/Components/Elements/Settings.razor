@@ -6,19 +6,23 @@
 @using NovaChat.Views.Interfaces
 @implements IView
 @inject ISettingsViewModel ViewModel
-<DialogBoxView Title="Settings" IsOpen ="@ViewModel.IsOpen">
-    <ChangePasswordView></ChangePasswordView>
 
-    </DialogBoxView>
-        @code {
+<DialogBoxView Title="Settings" IsOpen="@ViewModel.IsOpen">
+    <ChangePasswordView></ChangePasswordView>
+   <FontButtonView> </FontButtonView>
+</DialogBoxView>
+
+@code {
+
     protected override void OnInitialized()
     {
         ViewModel.OnStateChanged += StateHasChanged;
     }
 
-    
+
     public void Dispose()
     {
         ViewModel.OnStateChanged -= StateHasChanged;
     }
+
 }

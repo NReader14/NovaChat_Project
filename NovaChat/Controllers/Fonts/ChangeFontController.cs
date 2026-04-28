@@ -16,12 +16,19 @@ namespace NovaChat.Controllers.Fonts
 
         public ConfigModel ConfigModel { get; set; } = new ConfigModel();
         FontEnum IFontViewModel.SelectedFont { get => _SelectedFont; set => _SelectedFont = value; }
-        public bool IsOpen => throw new NotImplementedException();
+        public bool IsOpen { get; private set; }
 
         public int SelectedFontSize { get => ConfigModel.FontSize; set => ConfigModel.FontSize = value; }
 
         public event Func<Task>? OnAppearanceChanged;
         public event Action? OnStateChanged;
+
+        event Func<Task>? IFontViewModel;
+        public void OpenDialog()
+        {
+            IsOpen = true;
+            OnStateChanged?.Invoke();
+        }
 
 
         private async Task Notify()
@@ -41,10 +48,6 @@ namespace NovaChat.Controllers.Fonts
            _SelectedFont = font;
         }
 
-        public void OpenDialog()
-        {
-           throw new NotImplementedException();
-        }
 
         public async Task FontChange(FontEnum font, int size)
         {

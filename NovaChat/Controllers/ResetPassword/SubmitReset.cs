@@ -1,7 +1,7 @@
 ﻿// Author Zoe Gough 
 using NovaChat.Fakes;
 
-namespace NovaChat.Controllers.ResetPassword
+namespace NovaChat.Controllers.ResetPassword 
 {
     public class SubmitReset
     {
@@ -11,10 +11,8 @@ namespace NovaChat.Controllers.ResetPassword
             _fakeResetPassword = new FakeResetPassword();
         }
         
-        public void Submit()
+        public void Submit(string email)
         {
-            string email = "";
-
             _fakeResetPassword.ResetPassword(email);
         }
     }

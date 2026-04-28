@@ -1,14 +1,24 @@
 ﻿// Author Zoe Gough 
+using NovaChat.Controllers.Interfaces;
 using NovaChat.Views.Components.Elements.Interfaces;
 
 namespace NovaChat.Controllers.ResetPassword
 {
-    public class ResetButtonController
+    public class ResetButtonController : IResetButtonControler
     {
+        public bool IsOpen { get; private set; }
 
-        public void ResetPassword()
+        public event Action? OnStateChanged;
+
+        public void OpenDialog()
         {
-           Console.WriteLine("Reset Password button clicked");
+            IsOpen = true;
+            OnStateChanged?.Invoke();
+        }
+        public void CloseDialog()
+        {
+            IsOpen = false;
+            OnStateChanged?.Invoke();
         }
     }
 }

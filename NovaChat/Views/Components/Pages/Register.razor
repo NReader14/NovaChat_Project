@@ -1,0 +1,102 @@
+﻿<h3>Register</h3>
+<PageTitle>Register</PageTitle>
+@page "/register"
+@inject RegistrationController RegistrationController
+@inject NavigationManager NavigationManager
+@rendermode InteractiveServer
+@code{
+	private string userName = "";
+}
+@code {
+	private string userEmail=""; 
+}
+@code {
+	private string confirmEmail = "";
+}
+@code {
+	private string userPassword = "";
+}
+@code {
+	private string confirmPassword = "";
+}
+@code {
+	//variables for the UI feedback
+	private bool showMessage = false; 
+	private string message = ""; 
+
+	//Method is running when the button is clicked 
+	private async Task HandleRegistration()
+	{
+		showMessage = false; //reset message visibility 
+		message = ""; //reset message content
+		bool isSuccessful = await RegistrationController.Register(userName,userEmail, userPassword);
+		if (string.IsNullOrWhiteSpace(userName) || string.IsNullOrWhiteSpace(userEmail) || string.IsNullOrWhiteSpace(userPassword))
+		{
+			message = "All fields are required.";
+			showMessage = true;
+			return;
+		}
+		showMessage = true;
+
+		if (userName.Length <5)
+		{
+			message = "Username needs to be atleast 5 letters long";
+			showMessage = true;
+			return; 
+		}
+
+		if(userPassword.Length <8)
+		{
+			message = "The password needs to be atleast 8 letters long";
+		}
+		
+		if (userPassword != confirmPassword)
+		{
+			message = "Passwords do not match.";
+			return;
+		}
+
+		if (userEmail != confirmEmail)
+		{
+			message = "Emails do not match.";
+			return;
+		}
+
+		if (isSuccessful)
+		{
+			message = "Registration successful! You can now log in.";
+			NavigationManager.NavigateTo("/");
+		}
+		else
+		{
+			message = "Registration failed. Please try again.";
+		}
+	}
+}
+
+<h3> create an Account</h3> 
+<div>
+	<label>Username:</label>
+	<input type="text" @bind="userName"/>
+</div>
+<div> 
+	<label>Email:</label>
+	<input type="email" @bind="userEmail"/>
+</div>
+<div>
+	<label>Confirm Email:</label>
+	<input type="email" @bind="confirmEmail"/>
+</div>
+
+<div> 
+	<label>Password:</label>
+	<input type="password" @bind="userPassword"/>
+</div>
+<div>
+	<label>Confirm Password:</label>
+	<input type="password" @bind="confirmPassword"/>
+</div>
+<button class="btn btn-primary"@onclick="HandleRegistration">Register</button>
+@if (showMessage)
+		{<p> @message</p>}
+
