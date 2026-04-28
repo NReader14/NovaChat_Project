@@ -1,5 +1,7 @@
 html, body {
-    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-family: var(--app-FontEnum, Helvetica, Arial, sans-serif); 
+    font-size: var(--app-FontSizeEnum,100%);
+
 }
 
 a, .btn-link {
