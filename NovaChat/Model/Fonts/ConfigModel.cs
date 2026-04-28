@@ -1,12 +1,13 @@
 ﻿// Author Zoe Gough 
+
 using NovaChat.Model.Enums;
 
-namespace NovaChat.Model
+namespace NovaChat.Model.Fonts
 {
     public class ConfigModel
     {
        public FontEnum FontFace { get; set; }
-        public float FontSize { get; set; }
+        public int FontSize { get; set; }
 
 
     }

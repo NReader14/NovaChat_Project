@@ -8,6 +8,7 @@ using NovaChat.Controllers.ResetPassword;
 using NovaChat.Controllers.Time;
 using NovaChat.Fakes;
 using NovaChat.Model.Account;
+using NovaChat.Model.Fonts;
 using NovaChat.Model.Interfaces;
 using NovaChat.Model.Time;
 using NovaChat.Views.Components;
@@ -38,6 +39,7 @@ builder.Services.AddScoped<ResetButtonController>();
 builder.Services.AddScoped<SubmitResetEmailController>();
 builder.Services.AddScoped<ISettingsViewModel, SettingsController>();
 builder.Services.AddScoped<IFontViewModel, ChangeFontController>();
+builder.Services.AddScoped<TranslateFont>();
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.

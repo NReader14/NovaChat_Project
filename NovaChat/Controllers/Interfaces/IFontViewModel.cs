@@ -6,7 +6,9 @@ namespace NovaChat.Controllers.Interfaces
     {
         public Task FontChange(FontEnum font, int size);
         public FontEnum SelectedFont { get; set; }
+        public int SelectedFontSize { get; set; }
         public void SelectFont(FontEnum font);
-      
+        public event Func<Task>? OnAppearanceChanged;
+
     }
 }
