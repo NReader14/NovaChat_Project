@@ -1,4 +1,6 @@
 using NovaChat.Controllers;
+using NovaChat.Controllers.Chat;
+using NovaChat.Controllers.ImportChat;
 using NovaChat.Controllers.Account;
 using NovaChat.Controllers.Fonts;
 using NovaChat.Controllers.Interfaces;
@@ -8,10 +10,11 @@ using NovaChat.Controllers.ResetPassword;
 using NovaChat.Controllers.Time;
 using NovaChat.Fakes;
 using NovaChat.Model.Account;
+using NovaChat.Model.Chat;
+using NovaChat.Model.Dialog;
 using NovaChat.Model.Interfaces;
 using NovaChat.Model.Time;
 using NovaChat.Views.Components;
-
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -35,10 +38,19 @@ builder.Services.AddScoped<ChatController>();
 // Program.cs
 builder.Services.AddScoped<IConverter<UserModel, Dictionary<string, object>>, FakeConvertUserModelToDict>();
 builder.Services.AddScoped<IUpdateService<UserModel>, FakeUserRepository>();
+builder.Services.AddScoped<IInsertService<DialogModel>, FakeDialogRepository>();
 builder.Services.AddScoped<GlobalViewModel, GlobalViewModel>();
 builder.Services.AddScoped<IUserDialogViewModel, FakeUserDialogViewModel>();
 builder.Services.AddScoped<ILanguageSelectDialogViewModel, FakeLanguageSelectDialogViewModel>();
 builder.Services.AddScoped<IInputBoxViewModel, FakeInputBoxViewModel>();
+builder.Services.AddScoped<IChatListViewModel, FakeChatListViewModel>();
+builder.Services.AddScoped<IConverter<string, DialogModel>, ConvertStringToDialog>();
+builder.Services.AddScoped<IInsertService<ChatModel>, FakeChatRepository>();
+builder.Services.AddScoped<IReadAllService<ChatModel>, FakeChatRepository>();
+builder.Services.AddScoped<IConverter<string, ChatModel>, ConvertExportToChat>();
+builder.Services.AddScoped<IChatListViewModel, ChatListViewModel>();
+builder.Services.AddScoped<IChatViewModel, ChatViewModel>();
+
 builder.Services.AddSingleton<IOffsetRetrieverModel, OffsetRetrieverModel>();
 builder.Services.AddSingleton<ITimeStorageModel, TimeStorageModel>();
 builder.Services.AddScoped<ITimeCalculatorModel, TimeCalculatorModel>();
@@ -53,7 +65,6 @@ builder.Services.AddScoped<SubmitResetEmailController>();
 builder.Services.AddScoped<ISettingsViewModel, SettingsController>();
 builder.Services.AddScoped<IFontViewModel, ChangeFontController>();
 var app = builder.Build();
-
 
 // Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())
@@ -72,8 +83,3 @@ app.MapRazorComponents<App>()
     .AddInteractiveServerRenderMode();
 
 app.Run();
-
-
-
-
-

@@ -4,18 +4,13 @@ using NovaChat.Model.Interfaces;
 
 namespace NovaChat.Model.Dialog;
 
-public class DialogRepository : IInsertService<DialogModel>//, IReadService<DialogModel,DialogModel>
+public class DialogRepository : IInsertService<DialogModel>, IReadService<string, DialogModel>
 {
     private IConverter<DialogModel, Dictionary<string, object>> _converter;
 
-    private IInsertService<DialogModel> _service;
-   // private IReadService<DialogModel, DialogModel> _readService;
-   // public DialogRepository(IReadService<DialogModel, DialogModel> readService)
-    //{
-    //    _readService = readService;
-   // }
+    private IInsertService<Dictionary<string, object>> _service;
 
-    public DialogRepository(IConverter<DialogModel, Dictionary<string, object>> converter, IInsertService<DialogModel> service)
+    public DialogRepository(IConverter<DialogModel, Dictionary<string, object>> converter, IInsertService<Dictionary<string, object>> service)
     {
         _converter = converter;
         _service = service;
@@ -23,13 +18,12 @@ public class DialogRepository : IInsertService<DialogModel>//, IReadService<Dial
 
     public async Task Insert(DialogModel input)
     {
-        throw new NotImplementedException();
+        Dictionary<string, object> dictData = _converter.Convert(input);
+        await _service.Insert(dictData);
     }
 
- //   public async Task<DialogModel> Read(DialogModel input)
-   // {
-        // Implement the logic to read a DialogModel from the database using the _readService
-      //  throw new NotImplementedException();
-    //}
-
+    public Task<DialogModel> Read(string input)
+    {
+        throw new NotImplementedException();
+    }
 }

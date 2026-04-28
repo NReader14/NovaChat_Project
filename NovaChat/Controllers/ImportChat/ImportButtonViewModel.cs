@@ -1,13 +1,14 @@
+using NovaChat.Controllers.Interfaces;
 using NovaChat.Model.Dialog;
 using NovaChat.Model.Interfaces;
 
 namespace NovaChat.Controllers.ImportChat;
 
-public class ImportButtonController
+public class ImportButtonViewModel : IImportViewModel
 {
     private IInsertService<DialogModel> _repository;
 
-    public ImportButtonController(IInsertService<DialogModel> repository)
+    public ImportButtonViewModel(IInsertService<DialogModel> repository)
     {
         _repository = repository;
     }
@@ -16,4 +17,6 @@ public class ImportButtonController
     {
         throw new NotImplementedException();
     }
+
+    public event Action? OnStateChanged;
 }
