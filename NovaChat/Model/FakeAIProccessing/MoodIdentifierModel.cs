@@ -1,6 +1,6 @@
 ﻿namespace NovaChat.Model.FakeAIProccessing
 {
-    public class MoodIdentifierModel : ISetMessageProcessorModel
+    public class MoodIdentifierModel : IFakeAIProcessingModel
     {
         private readonly List<(List<string> Trigger, string Mood)> _messages = new()
         {
