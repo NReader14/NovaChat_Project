@@ -1,4 +1,5 @@
-﻿using NovaChat.Controllers.Checkers;
+﻿// Author Zoe Gough 
+using NovaChat.Controllers.Checkers;
 using NovaChat.Model;
 using NovaChat.Views.Components.Elements;
 

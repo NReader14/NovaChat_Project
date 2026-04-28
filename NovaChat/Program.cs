@@ -13,7 +13,9 @@ using NovaChat.Fakes;
 using NovaChat.Model.Account;
 using NovaChat.Model.FakeAIProccessing;
 using NovaChat.Model.Chat;
-using NovaChat.Model.Dialog; develop
+using NovaChat.Model.Dialog;
+using NovaChat.Model.Fonts;
+using NovaChat.Model.Dialog;
 using NovaChat.Model.Interfaces;
 using NovaChat.Model.Time;
 using NovaChat.Views.Components;
@@ -77,9 +79,10 @@ builder.Services.AddScoped<SaveButtonController>();
 builder.Services.AddScoped<SettingsController, SettingsController>();
 builder.Services.AddScoped<ChangePasswordController>();
 builder.Services.AddScoped<ResetButtonController>();
-builder.Services.AddScoped<SubmitResetEmailController>();
+builder.Services.AddScoped<ISubmitResetEmail, SubmitResetEmailController>();
 builder.Services.AddScoped<ISettingsViewModel, SettingsController>();
 builder.Services.AddScoped<IFontViewModel, ChangeFontController>();
+builder.Services.AddScoped<TranslateFont>();
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.

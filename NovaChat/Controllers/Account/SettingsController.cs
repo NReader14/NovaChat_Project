@@ -1,4 +1,5 @@
-﻿using NovaChat.Controllers.Interfaces;
+﻿// Author Zoe Gough 
+using NovaChat.Controllers.Interfaces;
 using NovaChat.Views.Components;
 using NovaChat.Views.Components.Elements;
 namespace NovaChat.Controllers.Account
