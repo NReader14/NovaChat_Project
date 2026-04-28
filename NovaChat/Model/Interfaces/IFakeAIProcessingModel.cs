@@ -1,4 +1,4 @@
-public interface ISetMessageProcessorModel
+public interface IFakeAIProcessingModel
 {
     public string? DetectKeyWord(string message);
 }

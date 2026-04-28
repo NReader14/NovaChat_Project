@@ -1,6 +1,6 @@
 ﻿namespace NovaChat.Model.FakeAIProccessing
 {
-    public class PresetCheckerModel : ISetMessageProcessorModel
+    public class PresetCheckerModel : IFakeAIProcessingModel
    {
         private readonly List<(List<string> Trigger, string Response)> _messages = new()
         {
