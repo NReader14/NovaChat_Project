@@ -1,10 +1,13 @@
+// Author: Connor Hay
+
 using NovaChat.Model.Enums;
 using NovaChat.Model.Interfaces;
 using NovaChat.Views.Components.Elements;
 
 namespace NovaChat.Controllers.Chat;
 
-public class ChatboxController
+// View Model for the AI chatbox
+public class ChatboxViewModel
 {
     private LanguageEnum? _selectedLanguage;
     private string _originalContent;
@@ -14,7 +17,7 @@ public class ChatboxController
     private ChatboxView _chatboxView;
     private LanguageSelectDialogView _languageSelectDialogView;
 
-    public ChatboxController(string originalContent, string displayContent, ITranslateService<LanguageEnum> repository, ChatboxState state, ChatboxView chatboxView, LanguageSelectDialogView languageSelectDialogView)
+    public ChatboxViewModel(string originalContent, string displayContent, ITranslateService<LanguageEnum> repository, ChatboxState state, ChatboxView chatboxView, LanguageSelectDialogView languageSelectDialogView)
     {
         _originalContent = originalContent;
         _displayContent = displayContent;

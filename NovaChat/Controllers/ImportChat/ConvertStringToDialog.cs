@@ -1,3 +1,5 @@
+// Author: Connor Hay
+
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 using NovaChat.Controllers.Interfaces;
