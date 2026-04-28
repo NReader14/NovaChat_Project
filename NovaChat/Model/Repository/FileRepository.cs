@@ -1,8 +1,9 @@
-﻿using Newtonsoft.Json;
+﻿// Author Zoe Gough 
+using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 namespace NovaChat.Model.Repository
 {
-    public class FileRepository
+    public class FileRepository : Interfaces.IFileRepository
     {
         private StreamWriter StreamWriter;
         private JsonTextWriter JsonTextWriter;

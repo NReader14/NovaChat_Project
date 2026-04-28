@@ -11,10 +11,13 @@ public class ConvertStringToDialogTest
     {
         // Arrange
         ConvertStringToDialog converter = new ConvertStringToDialog();
+        string data = "{\"Prompt\":\"Hello\",\"Response\":\"Hi there!\"}";
         
         // Act
-        DialogModel result = converter.Convert(It.IsAny<String>());
+        DialogModel result = converter.Convert(data);
 
         // Assert
+        Assert.Equal("Hello", result.Prompt);
+        Assert.Equal("Hi there!", result.Response);
     }
 }

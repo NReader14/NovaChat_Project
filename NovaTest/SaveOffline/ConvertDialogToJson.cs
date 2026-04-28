@@ -15,8 +15,11 @@ namespace NovaTest.SaveOffline
             // Arrange
             ConvertDialogueToJSON converter = new ConvertDialogueToJSON();
             JObject converted;
+            List<DialogModel> dialogs = new List<DialogModel>();
+            dialogs.Add(new DialogModel("Prompt1", "Response1"));
+            dialogs.Add(new DialogModel("Prompt2", "Response2"));
             // Act
-            converted = converter.Convert(new DialogModel());
+            converted = converter.Convert(dialogs);
             //Assert
             Assert.IsType<JObject>(converted);
         }

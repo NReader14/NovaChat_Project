@@ -1,18 +1,52 @@
-﻿using NovaChat.Views.Components.Elements.Interfaces;
+﻿using NovaChat.Controllers.Interfaces;
+using NovaChat.Model;
+using NovaChat.Model.Enums;
+using NovaChat.Model.Repository;
+using NovaChat.Views.Components.Elements;
+using NovaChat.Views.Components.Elements.Interfaces;
 
 namespace NovaChat.Controllers.Fonts
 {
-    public class ChangeFontController
+    public class ChangeFontController : IFontViewModel
     {
-        private IButton _view;
-        public ChangeFontController(IButton view)
+
+        FontEnum _SelectedFont { get; set; }
+
+
+        public ConfigModel configModel { get; set; } = new ConfigModel();
+        FontEnum IFontViewModel.SelectedFont { get => _SelectedFont; set => _SelectedFont = value; }
+        public bool IsOpen => throw new NotImplementedException();
+
+        public event Func<Task>? OnAppearanceChanged;
+        public event Action? OnStateChanged;
+
+
+        private async Task Notify()
         {
-            _view = view;
+            if (OnAppearanceChanged != null)
+            {
+                await OnAppearanceChanged.Invoke();
+            }
+
         }
-        private void ChangeFont()
+
+
+
+        public void SelectFont(FontEnum font)
         {
-            // TODO Implement
-            throw new NotImplementedException();
+           _SelectedFont = font;
+        }
+
+        public void OpenDialog()
+        {
+           throw new NotImplementedException();
+        }
+
+        public async Task FontChange(FontEnum font, int size)
+        {
+          configModel.FontFace = font;
+            configModel.FontSize = size;
+            await Notify();
         }
     }
 }

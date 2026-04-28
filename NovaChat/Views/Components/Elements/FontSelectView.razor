@@ -1,13 +1,41 @@
-﻿@using NovaChat.Model.Enums
-<h3>FontSelectView</h3>
+﻿@*
+    Author Zoe Gough and Connor Hay
+*@
+@using NovaChat.Model.Enums
+
+<style>
+    .language-select {
+        border: 1px solid black;
+        border-radius: 12px;
+        padding: 12px;
+        display: flex;
+        justify-content: space-between;
+    }
+    
+    .language-country {
+        width: 100%;
+        margin-left: 12px;
+    }
+    
+    .selected {
+        background-color: #DAE8FC;
+    }
+</style>
+
+<div class="font-select @(Selected ? "selected" : "")" onclick="@OnSelect">
+    <div class="font">@Font</div>
+</div>
 
 @code {
     [Parameter]
     public bool Selected { get; set; }
+    
 
+    
     [Parameter]
-    public FontEnum Language { get; set; }
-
+    public string Font { get; set; }
+    
     [Parameter]
     public EventCallback<FontEnum> OnSelect { get; set; }
+
 }

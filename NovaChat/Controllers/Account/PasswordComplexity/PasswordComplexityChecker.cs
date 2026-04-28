@@ -1,13 +1,23 @@
 using System;
+using NovaChat.Controllers.Checkers;
 using NovaChat.Controllers.Interfaces;
 
 namespace NovaChat.Controllers.Account.PasswordComplexity;
 
 public class PasswordComplexityChecker : IChecker<string>
 {
-    public bool Check(string val)
+    public bool Check(string val) // checks if the password meets the complexity requirements (length, uppercase, lowercase, numeric, special character)
     {
-        // TODO: Implement PasswordComplexityChecker
-        throw new NotImplementedException();
+      bool complexityStatus =false;
+        IChecker<string>[] checkers = new IChecker<string>[]
+        {
+            new LengthChecker(),
+            new UppercaseChecker(),
+            new LowercaseChecker(),
+            new NumericChecker(),
+            new SpecialChecker()
+        };
+        return complexityStatus = checkers.All(checker => checker.Check(val)); // if all checkers return true, then the password meets the complexity requirements
+
     }
 }

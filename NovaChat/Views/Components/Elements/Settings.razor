@@ -1,0 +1,28 @@
+﻿@*
+    Author Zoe Gough and Connor Hay
+*@
+@using NovaChat.Controllers.Account
+@using NovaChat.Controllers.Interfaces
+@using NovaChat.Views.Interfaces
+@implements IView
+@inject ISettingsViewModel ViewModel
+
+<DialogBoxView Title="Settings" IsOpen="@ViewModel.IsOpen">
+    <ChangePasswordView></ChangePasswordView>
+
+</DialogBoxView>
+
+@code {
+
+    protected override void OnInitialized()
+    {
+        ViewModel.OnStateChanged += StateHasChanged;
+    }
+
+
+    public void Dispose()
+    {
+        ViewModel.OnStateChanged -= StateHasChanged;
+    }
+
+}
