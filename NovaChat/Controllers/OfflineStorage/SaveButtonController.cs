@@ -1,4 +1,5 @@
-﻿using NovaChat.Model.Dialog;
+﻿// Author Zoe Gough 
+using NovaChat.Model.Dialog;
 using NovaChat.Model.Enums;
 using NovaChat.Model.Interfaces;
 using NovaChat.Model.Repository;

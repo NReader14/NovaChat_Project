@@ -1,0 +1,19 @@
+﻿@using NovaChat.Controllers.Interfaces
+@using NovaChat.Views.Interfaces
+@inject IFontViewModel IF
+@implements IView 
+<NovaButtonView OnClick="@IF.OpenDialog">Open Font Settings</NovaButtonView>
+@code {
+    
+    protected override void OnInitialized()
+    {
+        IF.OnStateChanged += StateHasChanged;
+    }
+
+
+    public void Dispose()
+    {
+        IF.OnStateChanged -= StateHasChanged;
+    }
+
+}

@@ -1,3 +1,5 @@
+using Newtonsoft.Json;
+using Newtonsoft.Json.Linq;
 using NovaChat.Controllers.Interfaces;
 using NovaChat.Model.Dialog;
 
@@ -7,6 +9,6 @@ public class ConvertStringToDialog : IConverter<string, DialogModel>
 {
     public DialogModel Convert(string source)
     {
-        throw new NotImplementedException();
+        return JsonConvert.DeserializeObject<DialogModel>(source) ?? throw new InvalidOperationException();
     }
 } 

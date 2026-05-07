@@ -1,4 +1,5 @@
-﻿using NovaChat.Model.Enums;
+﻿// Author Zoe Gough 
+using NovaChat.Model.Enums;
 using NovaChat.Views.Components.Elements.Interfaces;
 
 namespace NovaChat.Controllers.Fonts

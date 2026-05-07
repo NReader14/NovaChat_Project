@@ -1,0 +1,98 @@
+[
+  {
+    "id": 0,
+    "message": "I'm so glad you mentioned {noun}!"
+  },
+  {
+    "id": 1,
+    "message": "Tell me more about {noun}, that sounds great!"
+  },
+  {
+    "id": 2,
+    "message": "{noun} sounds wonderful, I love that!"
+  },
+  {
+    "id": 3,
+    "message": "That's brilliant, I'm really happy to hear that!"
+  },
+  {
+    "id": 4,
+    "message": "Wonderful! That's made my day!"
+  },
+  {
+    "id": 5,
+    "message": "That's such good news, I'm thrilled!"
+  },
+  {
+    "id": 6,
+    "message": "Ugh, {noun} sounds really frustrating!"
+  },
+  {
+    "id": 7,
+    "message": "I can't believe {noun} is causing you this much trouble!"
+  },
+  {
+    "id": 8,
+    "message": "{noun} would make anyone angry, that's awful!"
+  },
+  {
+    "id": 9,
+    "message": "That sounds infuriating, I'd be livid!"
+  },
+  {
+    "id": 10,
+    "message": "I completely understand why you're so angry!"
+  },
+  {
+    "id": 11,
+    "message": "That's absolutely maddening, I'm sorry!"
+  },
+  {
+    "id": 12,
+    "message": "I'm sorry to hear about {noun}, that must be tough."
+  },
+  {
+    "id": 13,
+    "message": "{noun} sounds really difficult, I hope things improve."
+  },
+  {
+    "id": 14,
+    "message": "It's okay to feel sad about {noun}."
+  },
+  {
+    "id": 15,
+    "message": "I'm sorry you're feeling this way, that sounds hard."
+  },
+  {
+    "id": 16,
+    "message": "It's okay to feel sad, I'm here for you."
+  },
+  {
+    "id": 17,
+    "message": "That sounds really tough, hang in there."
+  },
+  {
+    "id": 18,
+    "message": "Hmm, {noun} is a bit confusing isn't it!"
+  },
+  {
+    "id": 19,
+    "message": "I can see why {noun} would leave you puzzled!"
+  },
+  {
+    "id": 20,
+    "message": "Let's try to figure out {noun} together!"
+  },
+  {
+    "id": 21,
+    "message": "That does sound a bit puzzling, don't worry!"
+  },
+  {
+    "id": 22,
+    "message": "I can see why you're confused, let's work it out."
+  },
+  {
+    "id": 23,
+    "message": "That's a tricky one, but we'll get there!"
+  }
+]

@@ -1,7 +1,8 @@
-@using NovaChat.Views.Components.Elements
+@using Microsoft.AspNetCore.Components.Forms
 
-<NovaButtonView>ImportButtonView</NovaButtonView>
+<InputFile OnChange="@OnChange">Import</InputFile>
 
 @code {
-    
+    [Parameter]
+    public EventCallback<InputFileChangeEventArgs> OnChange { get; set; }
 }
