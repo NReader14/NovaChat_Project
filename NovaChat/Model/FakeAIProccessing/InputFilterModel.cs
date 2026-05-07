@@ -1,4 +1,6 @@
-﻿using System.Text.Json;
+﻿using NovaChat.Model.Interfaces;
+using System.Text.Json;
+using System.Text.RegularExpressions;
 
 namespace NovaChat.Model.FakeAIProccessing
 {
@@ -8,18 +10,27 @@ namespace NovaChat.Model.FakeAIProccessing
 
         public InputFilterModel()
         {
-            var filtered_json = File.ReadAllText("filtered_profantiy.json");
-            _filtered = JsonSerializer.Deserialize<List<string>>(filtered_json);
+            // Retrieves list of filtered words
+            _filtered = JSONRetriever.Load<List<string>>("Model\\FakeAIProccessing\\JSONs\\filtered_profantiy.json");
         }
 
         public string? DetectKeyWord(string message)
         {
-            var lower_message = message.ToLower();
+            try
+            {
+                var lower_message = message.ToLower();
 
-            if (_filtered.Any(word => lower_message.Contains(word)))
-                return "Filtered";
+                // Checks the message for any filtered word
+                if (_filtered.Any(word => Regex.IsMatch(lower_message, $@"\b{Regex.Escape(word)}\b")))
+                    return "Filtered";
 
-            return null;
+                return null;
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"DetectKeyWord failed: {ex.Message}");
+                return null;
+            }
         }
     }
 }

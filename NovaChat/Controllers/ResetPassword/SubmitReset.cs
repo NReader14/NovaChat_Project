@@ -1,7 +1,7 @@
 ﻿// Author Zoe Gough 
 using NovaChat.Fakes;
 
-namespace NovaChat.Controllers.ResetPassword 
+namespace NovaChat.Controllers.ResetPassword  // Controller for handling password reset requests
 {
     public class SubmitReset
     {

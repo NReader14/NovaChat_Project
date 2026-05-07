@@ -5,24 +5,27 @@
 @using NovaChat.Controllers.Interfaces
 @using NovaChat.Views.Interfaces
 @implements IView
-@inject ISettingsViewModel ViewModel
+@inject ISettingsViewModel SettingsViewModel
+@inject IUserDialogViewModel UserViewModel
 
-<DialogBoxView Title="Settings" IsOpen="@ViewModel.IsOpen">
+<DialogBoxView Title="Settings" IsOpen="@SettingsViewModel.IsOpen">
     <ChangePasswordView></ChangePasswordView>
-   <FontButtonView> </FontButtonView>
+    <NovaButtonView OnClick="@(() => UserViewModel.OpenDialog())">Change User Details</NovaButtonView>
+    <UserDialogView></UserDialogView>
+    <FontButtonView> </FontButtonView>
 </DialogBoxView>
 
 @code {
 
     protected override void OnInitialized()
     {
-        ViewModel.OnStateChanged += StateHasChanged;
+        SettingsViewModel.OnStateChanged += StateHasChanged;
     }
 
 
     public void Dispose()
     {
-        ViewModel.OnStateChanged -= StateHasChanged;
+        SettingsViewModel.OnStateChanged -= StateHasChanged;
     }
 
 }

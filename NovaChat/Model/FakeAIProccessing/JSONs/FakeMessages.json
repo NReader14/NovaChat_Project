@@ -29,7 +29,7 @@
   },
   {
     "id": 7,
-    "message": "I can't believe {noun} is causing you this much trouble!"
+    "message": "I can't believe {noun} is causing you this much trouble"
   },
   {
     "id": 8,
@@ -94,5 +94,29 @@
   {
     "id": 23,
     "message": "That's a tricky one, but we'll get there!"
+  },
+  {
+    "id": 24,
+    "message": "Interesting, tell me more about {noun}!"
+  },
+  {
+    "id": 25,
+    "message": "I see you mentioned {noun}, what's on your mind?"
+  },
+  {
+    "id": 26,
+    "message": "Oh, {noun}? That's quite something!"
+  },
+  {
+    "id": 27,
+    "message": "That's interesting, tell me more!"
+  },
+  {
+    "id": 28,
+    "message": "I see, go on!"
+  },
+  {
+    "id": 29,
+    "message": "Noted! What else is on your mind?"
   }
 ]

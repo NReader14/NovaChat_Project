@@ -11,6 +11,8 @@
             <h4 class="fw-bold mb-4 text-black">Timezone Selector</h4>
 
             <div style="max-height: 300px; overflow-y: auto;">
+
+                @* Loop through each timezone retrieved and displays*@
                 @foreach (var timezone in timezones)
                 {
                     <div class="d-block w-100 mb-1">
@@ -36,11 +38,13 @@
 
     protected override void OnInitialized()
     {
+        // Retrieves all timezones from the controller
         timezones = TimeController.GetTimezones();
     }
 
     private async void SelectTimeZone(string id)
     {
+        //Updates the time offset for calculations 
         TimeController.changeOffset(id);
         await OnClose.InvokeAsync();
     }

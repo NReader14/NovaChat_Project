@@ -1,3 +1,4 @@
+// Author: Connor Hay
 using NovaChat.Model.Account;
 
 namespace NovaChat.Controllers.Interfaces;
@@ -10,6 +11,5 @@ public interface IUserDialogViewModel : IDialogViewModel
     }
     public void SubmitDetails();
 
-    public void OpenDialog();
 
 }

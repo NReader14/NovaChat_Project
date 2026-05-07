@@ -19,14 +19,24 @@
         _ = StartClock();
         return Task.CompletedTask;
     }
+    // LLM Generated Code Start
+    // Section Generate by LLM Claude Sonnet 4.6.
+    //Prompt: "How to trigger a function every minuite between controller and view"
 
     private async Task StartClock()
     {
-        var timer = new PeriodicTimer(TimeSpan.FromSeconds(1));
+        // Creates a timer that updates every minuite from a time span
+        var timer = new PeriodicTimer(TimeSpan.FromMinutes(1));
+
+        // waits and triggers at the next timer tick (1 Minuite)
         while (await timer.WaitForNextTickAsync())
         {
+            // retrieves the current time by minuite from thr controller
             currentTime = TimeController.retreiveTime();
+            // updates the user interface
             await InvokeAsync(StateHasChanged);
+
         }
     }
+    // LLM generated code End
 }

@@ -3,12 +3,12 @@ using NovaChat.Views.Components.Elements.Interfaces;
 
 namespace NovaChat.Controllers.ResetPassword
 {
-    public class ChangePasswordController
+    public class ChangePasswordController // Controller class for handling password change requests
     {
 
-        public void ChangePassword()
+        public void ChangePassword() // Method to handle the password change process
         {
-            // TODO Implement
+            
             SubmitReset submitReset = new SubmitReset();
             submitReset.Submit("Hello@Email.com");
         }

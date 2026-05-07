@@ -1,3 +1,4 @@
+// Author: Connor Hay
 using NovaChat.Model.Enums;
 
 namespace NovaChat.Controllers.Interfaces;

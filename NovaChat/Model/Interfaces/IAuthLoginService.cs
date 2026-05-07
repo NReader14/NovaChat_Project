@@ -1,3 +1,4 @@
+// Author: Connor Hay
 namespace NovaChat.Model.Interfaces;
 
 public interface IAuthLoginService

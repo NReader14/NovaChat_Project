@@ -17,11 +17,13 @@ namespace NovaChat.Controllers.Time
 
         public DateTime retreiveTime()
         {
+            // Retruns time calculated by offset
             return _timeCalculatorModel.CalculateTime();
         }
 
         public List<TimeZoneInfo> GetTimezones()
         {
+            // Gets all timezones saved on the local system
             return TimeZoneInfo.GetSystemTimeZones().ToList();
         }
     }

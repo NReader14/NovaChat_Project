@@ -18,7 +18,7 @@ namespace NovaTest.ResetPassword
             cut.Find("button").Click();
   
             // Assert
-
+            
         }
     }
 }

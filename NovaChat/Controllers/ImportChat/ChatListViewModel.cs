@@ -1,3 +1,5 @@
+// Author: Connor Hay
+
 using Microsoft.AspNetCore.Components.Forms;
 using NovaChat.Controllers.Interfaces;
 using NovaChat.Model.Chat;
@@ -6,6 +8,7 @@ using NovaChat.Model.Interfaces;
 
 namespace NovaChat.Controllers.ImportChat;
 
+// View Model for the list of available chats on the Navigation Bar
 public class ChatListViewModel : IChatListViewModel 
 {
     private IInsertService<ChatModel> _inserter;
@@ -22,14 +25,16 @@ public class ChatListViewModel : IChatListViewModel
         _ = LoadList();
     }
 
+    // For notifying the UI layer to refresh the View
     public event Action? OnStateChanged;
 
+    // Holds the available chats to select from
     public List<ChatModel> Chats { get => _chats; private set => _chats = value; }
 
+    // Imports from JSON file to chat list
     public async Task ImportChat(IBrowserFile file)
     {
         Stream fileStream = file.OpenReadStream();
-        // fileStream.Seek(0, SeekOrigin.Begin);
         string content;
         using (StreamReader reader = new StreamReader(fileStream))
         {
@@ -41,12 +46,14 @@ public class ChatListViewModel : IChatListViewModel
         OnStateChanged?.Invoke();
     }
 
+    // Creates a new chat window
     public async Task NewChat(string chatName)
     {
         _chats.Add(new ChatModel([], chatName));
         OnStateChanged?.Invoke();
     }
 
+    // Loads the list of chats from the repository
     public async Task LoadList()
     {
         List<ChatModel> i = await _reader.ReadAll();

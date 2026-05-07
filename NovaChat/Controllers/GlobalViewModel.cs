@@ -1,5 +1,7 @@
+// Author: Connor Hay
 namespace NovaChat.Controllers;
 
+// A ViewModel for managing app-wide attributes
 public class GlobalViewModel
 {
     public bool DrawerIsOpen { get; set; }

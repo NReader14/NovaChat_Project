@@ -1,3 +1,5 @@
+// Author: Connor Hay
+
 using System;
 using NovaChat.Controllers.Checkers;
 using NovaChat.Controllers.Interfaces;

@@ -1,3 +1,5 @@
+// Author: Connor Hay
+
 using NovaChat.Controllers.Interfaces;
 using NovaChat.Model.Account;
 using NovaChat.Model.Interfaces;
@@ -5,11 +7,14 @@ using NovaChat.Views.Components.Elements;
 
 namespace NovaChat.Controllers.Account;
 
+// View Model for the User Information Dialog
 public class UserDialogViewModel : IUserDialogViewModel
 {
-    private IUpdateService<UserModel> _repository;
+    // For updating to a User Repository
+    private IUpdateService<UserModel> _updateService;
     private UserModel _model;
 
+    // For notifying the UI layer to refresh the view
     public event Action? OnStateChanged;
     
     public UserModel Model
@@ -18,48 +23,26 @@ public class UserDialogViewModel : IUserDialogViewModel
         private set => _model = value;
     }
     
+    // Whether the Dialog UI opens or closes
     public bool IsOpen { get; private set; }
 
-    public UserDialogViewModel(IUpdateService<UserModel> repository)
+    public UserDialogViewModel(IUpdateService<UserModel> updateService, UserModel user)
     {
-        _repository = repository;
-        _model = new UserModel(
-            name: "",
-            email: "",
-            address: "",
-            dob: DateTime.Now.Subtract(TimeSpan.FromDays(366 * 18))
-        );
-    }
-    
-    public UserDialogViewModel(IUpdateService<UserModel> repository, UserModel user)
-    {
-        _repository = repository;
+        _updateService = updateService;
         _model = user;
     }
 
-    // public void ChangeName(string name)
-    // {
-    //     throw new Exception();
-    // }
-    //
-    // public void ChangeDob(DateTime dob)
-    // {
-    //     throw new Exception();
-    // }
-    //
-    // public void ChangeAddress(string address)
-    // {
-    //     throw new Exception();
-    // }
-
+    // Opens Dialog UI
     public void OpenDialog()
     {
         IsOpen = true;
         OnStateChanged?.Invoke();
     }
     
+    // Closes upon data submission
     public void SubmitDetails()
     {
-        throw new NotImplementedException();
+        IsOpen = false;
+        OnStateChanged?.Invoke();
     }
 }

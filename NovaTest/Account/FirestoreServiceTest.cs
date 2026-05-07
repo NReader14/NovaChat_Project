@@ -1,3 +1,5 @@
+// Author: Connor Hay
+
 using Google.Cloud.Firestore;
 using Moq;
 using NovaChat.Model.Firestore;
