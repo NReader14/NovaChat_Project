@@ -25,8 +25,10 @@ public class ChatListViewModel : IChatListViewModel
         _ = LoadList();
     }
 
+    // For notifying the UI layer to refresh the View
     public event Action? OnStateChanged;
 
+    // Holds the available chats to select from
     public List<ChatModel> Chats { get => _chats; private set => _chats = value; }
 
     // Imports from JSON file to chat list

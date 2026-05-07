@@ -1,3 +1,4 @@
+// Author: Connor Hay
 using NovaChat.Controllers.Interfaces;
 
 namespace NovaChat.Fakes;

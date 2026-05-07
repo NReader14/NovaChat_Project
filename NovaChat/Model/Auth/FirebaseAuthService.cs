@@ -1,8 +1,10 @@
+// Author: Connor Hay
 using FirebaseAdmin.Auth;
 using NovaChat.Model.Interfaces;
 
 namespace NovaChat.Model.Auth;
 
+// For direct communication with the Firebase Auth API
 public class FirebaseAuthService : IAuthResetPasswordService, IAuthLoginService, IAuthRegisterService
 {
     private FirebaseAuth _service;

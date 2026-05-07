@@ -1,3 +1,4 @@
+// Author: Connor Hay
 using NovaChat.Model.Account;
 
 namespace NovaChat.Fakes;

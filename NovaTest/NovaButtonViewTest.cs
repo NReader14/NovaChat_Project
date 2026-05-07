@@ -1,3 +1,4 @@
+// Author: Connor Hay
 using Bunit;
 using Microsoft.AspNetCore.Components.Web;
 using Moq;

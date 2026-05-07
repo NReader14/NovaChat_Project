@@ -1,3 +1,4 @@
+// Author: Connor Hay
 using FirebaseAdmin.Auth;
 using Moq;
 using NovaChat.Model.Auth;

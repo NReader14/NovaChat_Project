@@ -14,6 +14,7 @@ public class UserDialogViewModel : IUserDialogViewModel
     private IUpdateService<UserModel> _updateService;
     private UserModel _model;
 
+    // For notifying the UI layer to refresh the view
     public event Action? OnStateChanged;
     
     public UserModel Model
@@ -22,6 +23,7 @@ public class UserDialogViewModel : IUserDialogViewModel
         private set => _model = value;
     }
     
+    // Whether the Dialog UI opens or closes
     public bool IsOpen { get; private set; }
 
     public UserDialogViewModel(IUpdateService<UserModel> updateService, UserModel user)
@@ -30,12 +32,14 @@ public class UserDialogViewModel : IUserDialogViewModel
         _model = user;
     }
 
+    // Opens Dialog UI
     public void OpenDialog()
     {
         IsOpen = true;
         OnStateChanged?.Invoke();
     }
     
+    // Closes upon data submission
     public void SubmitDetails()
     {
         IsOpen = false;

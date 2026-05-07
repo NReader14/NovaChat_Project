@@ -1,7 +1,9 @@
+// Author: Connor Hay
 using NovaChat.Model.Dialog;
 
 namespace NovaChat.Model.Chat;
 
+// Model class for Chat data
 public class ChatModel
 {
     private string _name;

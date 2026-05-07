@@ -1,3 +1,4 @@
+// Author: Connor Hay
 using Moq;
 using NovaChat.Controllers.Chat;
 using NovaChat.Model.Enums;

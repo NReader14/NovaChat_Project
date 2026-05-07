@@ -1,3 +1,4 @@
+// Author: Connor Hay
 namespace NovaChat.Controllers.Interfaces;
 
 public interface IInputBoxViewModel : IViewModel

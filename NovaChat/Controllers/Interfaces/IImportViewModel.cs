@@ -1,3 +1,4 @@
+// Author: Connor Hay
 using Microsoft.AspNetCore.Components.Forms;
 
 namespace NovaChat.Controllers.Interfaces;

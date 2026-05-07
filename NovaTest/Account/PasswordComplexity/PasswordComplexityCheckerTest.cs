@@ -1,4 +1,5 @@
-﻿using NovaChat.Controllers.Account.PasswordComplexity;
+﻿// Author: Connor Hay
+using NovaChat.Controllers.Account.PasswordComplexity;
 using NovaChat.Controllers.Checkers;
 using NovaChat.Controllers.Interfaces;
 namespace NovaTest.Account.PasswordComplexity;
