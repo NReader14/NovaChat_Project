@@ -18,5 +18,6 @@
         public DateTime JoinedDate { get; set; } = DateTime.Now;
         public string Role { get; internal set; }
         public bool IsActive { get; internal set; }
+        public string job { get; set; }
     }
 }
