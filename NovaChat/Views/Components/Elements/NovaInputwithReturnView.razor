@@ -1,0 +1,19 @@
+﻿@using MatBlazor
+<MatTextField @bind-Value="@_text" Label="@Label" Outlined="true"></MatTextField>
+
+@code {
+    [Parameter] // input that returns values when used in a form
+    public required string Label { get; set; }
+
+    [Parameter]
+    public string Text { get; set; } = string.Empty;
+
+    [Parameter]
+    public EventCallback<string> TextChanged { get; set; }
+
+    private string _text
+    {
+        get => Text;
+        set => TextChanged.InvokeAsync(value);
+    }
+}

@@ -17,9 +17,14 @@ public class FakeAiService : IAIService
                 new InputFilterModel(), new MoodIdentifierModel(), new NounCheckerModel(), new PresetCheckerModel(),
                 new FakeAICalculationModel(), new FakeAIMessageRetrieverModel()
             );
-            return processingModel.DetectKeyWord(input) ?? "Do you know the muffin man?";
+            string? message = processingModel.DetectKeyWord(input);
+            if(message == string.Empty)
+            {
+                return ("Do you know the muffin man?");
+            }
+            return message;
         }
-        catch (Exception)
+        catch (Exception e)
         {
             // Returns the below text if there's an issue with the above fake response system
             return "They're taking the Hobbits to Isengard!";

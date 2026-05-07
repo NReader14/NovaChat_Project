@@ -23,7 +23,7 @@ namespace NovaChat.Controllers.Time
 
         public List<TimeZoneInfo> GetTimezones()
         {
-            // Gets all timezones saves of the system
+            // Gets all timezones saved on the local system
             return TimeZoneInfo.GetSystemTimeZones().ToList();
         }
     }

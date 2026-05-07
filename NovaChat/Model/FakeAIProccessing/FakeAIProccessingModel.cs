@@ -3,6 +3,9 @@ using NovaChat.Model.Interfaces;
 
 namespace NovaChat.Model.FakeAIProccessing
 {
+    /// <summary>
+    /// Class: FakeAIProccessingModel, entry point to get a Fake AI message output
+    /// </summary>
     public class FakeAIProccessingModel : IFakeAIProcessingModel
     {
         private readonly InputFilterModel _inputFilterModel;
@@ -64,6 +67,7 @@ namespace NovaChat.Model.FakeAIProccessing
                     break;
             }
 
+            // Checks if there is a noun within the message
             newMessage = _nounCheckerModel.DetectKeyWord(message);
             if (newMessage != null)
             {
@@ -74,12 +78,15 @@ namespace NovaChat.Model.FakeAIProccessing
                 includesNoun = false;
             }
 
+            // generates the range to retrieve the fake message
             var output = _fakeAICalculationModel.proccessMessage(messageGroup, includesNoun);
             min = output.min;
             max = output.max;
 
+            // Retrieves the fake message
             processedMessage = _fakeAIRetrieverModel.retrieveMessage(min, max);
 
+            // replaces the noun the message if included
             if (includesNoun)
                 processedMessage = processedMessage.Replace("{noun}", newMessage);
 

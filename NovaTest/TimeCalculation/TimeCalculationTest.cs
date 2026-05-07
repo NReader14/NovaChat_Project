@@ -13,27 +13,30 @@ namespace NovaTest.TimeCalculations
         [Fact]
         public void SaveOffset_SavesOffset_AndCalculateTime()
         {
+            //Arrange
             var mockOffsetRetriever = new Mock<IOffsetRetrieverModel>();
             var mockTimeStorage = new Mock<ITimeStorageModel>();
-
             mockOffsetRetriever
                 .Setup(x => x.RetrieveOffset("GMT Standard Time"))
                 .Returns(TimeSpan.FromHours(0));
-
             var timeCalculator = new TimeCalculatorModel(mockOffsetRetriever.Object, mockTimeStorage.Object);
+
+            //Act
             timeCalculator.SetOffset("GMT Standard Time");
+
+            //Assert
             DateTime result = timeCalculator.CalculateTime();
             Assert.IsType<DateTime>(result);
         }
 
         [Fact]
-        public void CalculateTime_ThrowException_IncorrectID()
+        public void RetrieveOffset_ThrowException_IncorrectID()
         {
-            var mockOffsetRetriever = new Mock<IOffsetRetrieverModel>();
-            var mockTimeStorage = new Mock<ITimeStorageModel>();
+            //Arrange
+            var offsetRetrieverModel = new OffsetRetrieverModel();
 
-            var timeCalculator = new TimeCalculatorModel(mockOffsetRetriever.Object, mockTimeStorage.Object);
-            Assert.Throws<TimeZoneNotFoundException>(() => timeCalculator.CalculateTime());
+            //Assert
+            Assert.Throws<TimeZoneNotFoundException>(() => offsetRetrieverModel.RetrieveOffset("Normal Time"));
         }
 
     }
