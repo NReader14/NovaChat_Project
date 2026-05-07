@@ -8,7 +8,6 @@
 @implements IView
 @inject ISubmitResetEmail SubmitResetEmailController
 @rendermode InteractiveServer
-@implements IView
 
 <DialogBoxView Title="SubmitResetEmail" IsOpen="@SubmitResetEmailController.IsOpen">
     <NovaInputView Text="@SubmitResetEmailController.Email" Label="Email">

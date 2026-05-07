@@ -15,6 +15,7 @@ namespace NovaChat.Model.Time
         public void storeOffset(TimeSpan offset)
         {
             // Saves time in variable
+            Console.WriteLine(offset);
            timeOffset = offset;
         }
     }
