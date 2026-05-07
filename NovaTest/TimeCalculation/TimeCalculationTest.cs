@@ -27,13 +27,11 @@ namespace NovaTest.TimeCalculations
         }
 
         [Fact]
-        public void CalculateTime_ThrowException_IncorrectID()
+        public void RetrieveOffset_ThrowException_IncorrectID()
         {
-            var mockOffsetRetriever = new Mock<IOffsetRetrieverModel>();
-            var mockTimeStorage = new Mock<ITimeStorageModel>();
+            var offsetRetrieverModel = new OffsetRetrieverModel();
 
-            var timeCalculator = new TimeCalculatorModel(mockOffsetRetriever.Object, mockTimeStorage.Object);
-            Assert.Throws<TimeZoneNotFoundException>(() => timeCalculator.CalculateTime());
+            Assert.Throws<TimeZoneNotFoundException>(() => offsetRetrieverModel.RetrieveOffset("Normal Time"));
         }
 
     }

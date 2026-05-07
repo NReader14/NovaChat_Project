@@ -12,8 +12,8 @@ namespace NovaTest.FakeAIProccessing
         public void PresetCheck_RetrunsKeyWord_WhenFound()
         {
             var presetChecker = new PresetCheckerModel();
-            string? result = presetChecker.DetectKeyWord("hello world");
-            Assert.Equal("Hello there", result);
+            string? result = presetChecker.DetectKeyWord("i wanna presettest");
+            Assert.Equal("test", result);
         }
 
         [Fact]

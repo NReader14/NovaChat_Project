@@ -2,6 +2,6 @@
 {
     public interface IFakeAIMessageProcessorModel
     {
-        public (int max, int min) proccessMessage(int messageGroup, bool includesNoun);
+        public (int min, int max) proccessMessage(int messageGroup, bool includesNoun);
     }
 }

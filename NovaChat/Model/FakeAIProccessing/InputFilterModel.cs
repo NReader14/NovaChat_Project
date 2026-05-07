@@ -9,7 +9,7 @@ namespace NovaChat.Model.FakeAIProccessing
 
         public InputFilterModel()
         {
-            _filtered = JSONRetriever.Load<List<string>>("jsons/filtered_profantiy.json");
+            _filtered = JSONRetriever.Load<List<string>>("Model\\FakeAIProccessing\\JSONs\\filtered_profantiy.json");
         }
 
         public string? DetectKeyWord(string message)

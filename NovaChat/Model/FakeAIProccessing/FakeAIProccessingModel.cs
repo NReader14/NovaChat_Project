@@ -3,6 +3,9 @@ using NovaChat.Model.Interfaces;
 
 namespace NovaChat.Model.FakeAIProccessing
 {
+    /// <summary>
+    /// Class: FakeAIProccessingModel, entry point to get a Fake AI message output
+    /// </summary>
     public class FakeAIProccessingModel : IFakeAIProcessingModel
     {
         private readonly InputFilterModel _inputFilterModel;

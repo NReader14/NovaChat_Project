@@ -13,24 +13,24 @@
         <div class="p-4 shadow-lg" style="width: 270px; background-color: white; border-radius: 24px;">
             
             <h4 class="fw-bold mb-4">Login</h4>
-
-            <NovaInputView Label="Email" Text="@email" />
+            @* Input Boxes *@
+            <NovaInputwithReturnView Label="Email" @bind-Text="@email" />
             <div class="mb-3"></div>
-            <NovaInputView Label="Password" Text="@password" />
-            <small class="text-muted">just click login for now</small>
+            <NovaInputwithReturnView Label="Password" @bind-Text="@password" />
+            <small class="text-muted">For marking use <br/>username 'admin' <br/> password 'T£!mW0rc'</small>
 
             @if (showError)
             {
                 <p class="text-danger mt-2">Incorrect credentials</p>
             }
 
-            @* Forget Password Link (Change how needed) *@
+            @* Forget Password Link *@
             <div class="text-center mt-2 mb-3">
                 <ResetButtonView>  </ResetButtonView>
             </div>
 
             <div class="d-grid">
-                @* Triggers Login *@
+                @* Button Triggers Login *@
                 <NovaButtonView OnClick="HandleLogin">Login</NovaButtonView>
                 <br/>
                 <NovaButtonView OnClick="@(() => NavigationManager.NavigateTo("/register"))">Register</NovaButtonView>
@@ -52,15 +52,25 @@
     // Login Logic
     private void HandleLogin(MouseEventArgs e)
     {
+        Console.WriteLine($"'{email}' '{password}'");
         try
         {
             // triggers login
-            loginController.Login(email, password);
-            isVisible = false;
+            if(loginController.Login(email, password))
+            {
+                isVisible = false;
+                showError = false;
+            }
+            else
+            {
+                showError = true;
+            }
+
         }
-        catch (Exception)
+        catch (UnauthorizedAccessException)
         {
             showError = true;
         }
+        
     }
 }
