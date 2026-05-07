@@ -9,6 +9,7 @@ namespace NovaChat.Model.FakeAIProccessing
 
         public NounCheckerModel()
         {
+            // Retrieves the 2000 word list of nouns
             _nouns = JSONRetriever.Load<List<string>>("Model\\FakeAIProccessing\\JSONs\\noun_list.json");
         }
 
@@ -16,11 +17,13 @@ namespace NovaChat.Model.FakeAIProccessing
         {
             try
             {
+                // sets message to lowercase
                 var lower_message = message.ToLower();
 
                 // Checks if there is a noun or if there is a plural of it (ending in s)
                 foreach (var word in _nouns)
                 {
+                    // Checks with s on end and returns as the detected multiple
                     if (Regex.IsMatch(lower_message, $@"\b{Regex.Escape(word)}s\b"))
                         return word + "s";
                     if (Regex.IsMatch(lower_message, $@"\b{Regex.Escape(word)}\b"))

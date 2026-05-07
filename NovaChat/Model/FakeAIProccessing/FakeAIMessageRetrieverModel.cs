@@ -11,18 +11,18 @@ namespace NovaChat.Model.FakeAIProccessing
 
         public FakeAIMessageRetrieverModel()
         {
-
+            // Retireves the list of messages
             _messages = JSONRetriever.Load<List<FakeAIMessage>>("Model\\FakeAIProccessing\\JSONs\\FakeMessages.json");
-            Console.WriteLine(string.Join("\n", _messages.Select(m => $"{m.Id}: {m.Message}")));
         }
 
         public string retrieveMessage(int min, int max)
-        {
+        {   // retrieves the message from the list
             int messageValue = _random.Next(min, max + 1);
             return _messages.FirstOrDefault(m => m.Id == messageValue)?.Message ?? "I'm not sure what to say!";
         }
     }
 
+    // Defins the format of the data retrieves from JSON
     public class FakeAIMessage
     {
         [JsonPropertyName("id")]

@@ -29,6 +29,7 @@ namespace NovaChat.Model.FakeAIProccessing
         {
             var lower_message = message.ToLower();
 
+            // Checks through the message for a detection of the key word
             foreach (var (triggers, response) in _messages)
             {
                 if (triggers.Any(trigger => Regex.IsMatch(lower_message, $@"\b{Regex.Escape(trigger)}\b")))
