@@ -1,3 +1,4 @@
+// Author: Connor Hay
 using NovaChat.Controllers.ImportChat;
 using NovaChat.Controllers.Interfaces;
 using NovaChat.Model.Chat;

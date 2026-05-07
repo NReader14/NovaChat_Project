@@ -1,5 +1,7 @@
+// Author: Connor Hay
 namespace NovaChat.Model.Account;
 
+// Model data class for the User
 public class UserModel
 {
     private string _name;

@@ -1,5 +1,7 @@
+// Author: Connor Hay
 namespace NovaChat.Model.Dialog;
 
+// Model class for Dialog data
 public class DialogModel
 {
     private string _prompt;
