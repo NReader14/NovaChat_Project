@@ -10,6 +10,5 @@ public interface IUserDialogViewModel : IDialogViewModel
     }
     public void SubmitDetails();
 
-    public void OpenDialog();
 
 }

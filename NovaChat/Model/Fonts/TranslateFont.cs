@@ -1,4 +1,4 @@
-﻿// Author Zoe Gough  OpenAI (2026) ChatGPT response to query about Blazor global font setting using MVVM. 28 April. Available at: https://chat.openai.com/ (Accessed: 28 April 2026).
+﻿// Author Zoe Gough,  OpenAI (2026) ChatGPT response to query about Blazor global font setting using MVVM. 28 April. Available at: https://chat.openai.com/ (Accessed: 28 April 2026).
 using Microsoft.JSInterop;
 using NovaChat.Controllers.Fonts;
 using NovaChat.Model.Enums;

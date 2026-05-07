@@ -9,7 +9,7 @@ namespace NovaChat.Controllers.OfflineStorage
 {
     public class SaveDialogue
     {
-      public void SaveDialog()
+      public void SaveDialog() // Saves the dialogue data to a JSON file using the FileRepository and ConvertDialogueToJSON classes
         {
             IReadService<string,List<DialogModel>> readService;
             IFileRepository fileRepository = new FileRepository();

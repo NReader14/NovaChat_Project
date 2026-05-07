@@ -12,7 +12,13 @@ public class FakeChatRepository : IInsertService<ChatModel>, IReadAllService<Cha
             new DialogModel("What is taters, precious?", "PO-TAY-TOES! Boil 'em, mash 'em, stick 'em in a stew!")
         ], "Cooked Niraj Recipes"),
         new ChatModel([], "Nathan's love for Minecraft"),
-        new ChatModel([], "Rubber Duck Zoe"),
+        new ChatModel([
+        new DialogModel("Never gonna", "Give you up"),
+        new DialogModel("Never gonna", "Let you down"),
+        new DialogModel("Never gonna", "Turn around"),
+        new DialogModel("and", "Desert you"),
+        ], "Rubber Duck Zoe"),
+        new ChatModel([], "Connor Chameleon"),
     ];
 
     public async Task Insert(ChatModel input)

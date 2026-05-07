@@ -1,11 +1,12 @@
-﻿using NovaChat.Model.Dialog;
+﻿// Author Zoe Gough
+using NovaChat.Model.Dialog;
 using NovaChat.Model.Interfaces;
 
 namespace NovaChat.Fakes
 {
-    public class FakeDialogReposRead : IReadService<string,List<DialogModel>>
+    public class FakeDialogReposRead : IReadService<string,List<DialogModel>> // Fake implementation of the IReadService interface that returns a list of DialogModel objects based on the input string
     {
-        public Task<List<DialogModel>> Read(string input)
+        public Task<List<DialogModel>> Read(string input) // Fake implementation of the Read method that returns a list of DialogModel objects based on the input string
         {
            List <DialogModel> fakeData = new List<DialogModel>
             {
