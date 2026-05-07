@@ -4,7 +4,7 @@ using NovaChat.Views.Components.Elements.Interfaces;
 
 namespace NovaChat.Controllers.ResetPassword 
 {
-    public class SubmitResetEmailController: ISubmitResetEmail
+    public class SubmitResetEmailController: ISubmitResetEmail // Controller class for handling the submission of a reset email
     {
        
 

@@ -1,7 +1,7 @@
 ﻿// Author Zoe Gough 
 namespace NovaChat.Model.Enums
 {
-    public enum FontEnum
+    public enum FontEnum // Enumeration for different font types
     {
         Helvetica,
         ComicSans,

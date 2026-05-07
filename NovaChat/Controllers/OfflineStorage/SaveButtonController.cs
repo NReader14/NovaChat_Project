@@ -4,7 +4,7 @@ using NovaChat.Model.Enums;
 using NovaChat.Model.Interfaces;
 using NovaChat.Model.Repository;
 
-namespace NovaChat.Controllers.OfflineStorage
+namespace NovaChat.Controllers.OfflineStorage // Controller class for handling save button functionality
 {
     public class SaveButtonController
     {

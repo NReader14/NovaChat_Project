@@ -8,7 +8,7 @@ using NovaChat.Views.Components.Elements.Interfaces;
 
 namespace NovaChat.Controllers.Fonts
 {
-    public class ChangeFontController : IFontViewModel
+    public class ChangeFontController : IFontViewModel // Controller class for managing font changes in the application
     {
 
         FontEnum _SelectedFont { get; set; }
@@ -24,14 +24,14 @@ namespace NovaChat.Controllers.Fonts
         public event Action? OnStateChanged;
 
         event Func<Task>? IFontViewModel;
-        public void OpenDialog()
+        public void OpenDialog() // Method to open the font change dialog and notify subscribers of the state change
         {
             IsOpen = true;
             OnStateChanged?.Invoke();
         }
 
 
-        private async Task Notify()
+        private async Task Notify() // Method to notify subscribers of appearance changes
         {
             if (OnAppearanceChanged != null)
             {
@@ -43,14 +43,14 @@ namespace NovaChat.Controllers.Fonts
 
 
 
-        public void SelectFont(FontEnum font)
+        public void SelectFont(FontEnum font) // Method to select a font and notify subscribers of the state change
         {
            _SelectedFont = font;
            OnStateChanged?.Invoke();
         }
 
 
-        public async Task FontChange(FontEnum font, int size)
+        public async Task FontChange(FontEnum font, int size) // Method to change the font and size, update the configuration model, and notify subscribers of the appearance change
         {
             ConfigModel.FontFace = font;
             ConfigModel.FontSize = size;
